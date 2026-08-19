@@ -1,843 +1,1368 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arun Michaelraj — UI/UX Designer & Software Developer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0A0E1A;
-    --surface:#171F35;
-    --surface-2:#212B4A;
-    --line:rgba(255,255,255,0.14);
-    --violet:#8B5CF6;
-    --cyan:#2DD4FF;
-    --coral:#FF6B9D;
-    --amber:#FFB84D;
-    --text:#FFFFFF;
-    --muted:#A6B0C8;
-    --font-display:'Space Grotesk', sans-serif;
-    --font-body:'Inter', sans-serif;
-    --font-mono:'JetBrains Mono', monospace;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:var(--font-body);
-    overflow-x:hidden;
-    position:relative;
-  }
-  body::before{
-    content:'';
-    position:fixed;
-    inset:0;
-    background:
-      radial-gradient(circle at 12% 8%, rgba(139,92,246,0.38), transparent 42%),
-      radial-gradient(circle at 88% 20%, rgba(45,212,255,0.30), transparent 46%),
-      radial-gradient(circle at 25% 65%, rgba(255,107,157,0.22), transparent 42%),
-      radial-gradient(circle at 80% 85%, rgba(255,184,77,0.16), transparent 40%);
-    pointer-events:none;
-    z-index:0;
-  }
-  a{color:inherit;text-decoration:none;}
-  ul{list-style:none;}
-  img{max-width:100%;display:block;}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
-  section{position:relative;z-index:1;padding:120px 0;}
-  .eyebrow{
-    font-family:var(--font-mono);
-    font-size:12px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--cyan);
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:18px;
-  }
-  .eyebrow::before{content:'';width:24px;height:1px;background:var(--cyan);}
-  h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.1;}
-  h2.section-title{font-size:clamp(28px,4vw,42px);margin-bottom:16px;}
-  .section-sub{color:var(--muted);max-width:560px;font-size:16px;line-height:1.7;margin-bottom:56px;}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arun Kumar Michaelraj | Portfolio</title>
+  <meta name="description" content="Portfolio of Arun Kumar Michaelraj — Software Developer & UI/UX Designer" />
 
-  /* NAV */
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    backdrop-filter:blur(16px);
-    background:rgba(11,15,25,0.72);
-    border-bottom:1px solid var(--line);
-  }
-  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:76px;padding-top:0;padding-bottom:0;}
-  .logo{font-family:var(--font-display);font-size:19px;font-weight:700;letter-spacing:0.02em;display:flex;align-items:center;gap:10px;}
-  .logo-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--cyan));box-shadow:0 0 14px var(--violet);}
-  .nav-links{display:flex;gap:36px;font-size:14px;font-weight:500;}
-  .nav-links a{color:var(--muted);transition:color .25s ease;position:relative;}
-  .nav-links a:hover, .nav-links a:focus-visible{color:var(--text);}
-  .nav-cta{
-    font-family:var(--font-mono);
-    font-size:13px;padding:10px 20px;border-radius:100px;
-    border:1px solid var(--line);
-    background:var(--surface);
-    transition:.25s ease;
-  }
-  .nav-cta:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(34,211,238,0.25);}
-  .nav-toggle{display:none;}
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
 
-  /* HERO */
-  #hero{
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    padding-top:100px;
-  }
-  .hero-grid{
-    display:grid;
-    grid-template-columns:1.1fr 0.9fr;
-    gap:60px;
-    align-items:center;
-  }
-  .hero-title{
-    font-size:clamp(40px,6vw,68px);
-    letter-spacing:-0.02em;
-  }
-  .hero-title .grad{
-    background:linear-gradient(120deg,var(--violet),var(--cyan) 60%,var(--coral));
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-  }
-  .hero-role{
-    font-family:var(--font-mono);
-    color:var(--muted);
-    font-size:15px;
-    margin-top:20px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
-  .hero-role .cursor{
-    display:inline-block;width:2px;height:16px;background:var(--cyan);
-    animation:blink 1s steps(2) infinite;
-  }
-  @keyframes blink{50%{opacity:0;}}
-  .hero-desc{margin-top:26px;color:var(--muted);font-size:16px;line-height:1.8;max-width:480px;}
-  .hero-actions{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;}
-  .btn{
-    font-family:var(--font-mono);
-    font-size:13px;
-    padding:14px 26px;
-    border-radius:12px;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    transition:.3s ease;
-    border:1px solid transparent;
-  }
-  .btn-primary{
-    background:linear-gradient(120deg,var(--violet),#5B3FE0);
-    color:#fff;
-    box-shadow:0 10px 30px -8px rgba(124,92,252,0.6);
-  }
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(124,92,252,0.75);}
-  .btn-ghost{border-color:var(--line);color:var(--text);background:var(--surface);}
-  .btn-ghost:hover{border-color:var(--cyan);transform:translateY(-2px);}
-  .hero-socials{display:flex;gap:16px;margin-top:44px;}
-  .hero-socials a{
-    width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;color:var(--muted);
-    transition:.25s ease;background:var(--surface);
-  }
-  .hero-socials a:hover{color:var(--text);border-color:var(--violet);transform:translateY(-3px);}
-  .hero-socials svg{width:16px;height:16px;}
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  /* 3D tilt card */
-  .tilt-stage{perspective:1200px;}
-  .tilt-card{
-    position:relative;
-    border-radius:24px;
-    background:linear-gradient(160deg, var(--surface), var(--surface-2));
-    border:1px solid var(--line);
-    transform-style:preserve-3d;
-    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
-    will-change:transform;
-    overflow:hidden;
-  }
-  .hero-card{
-    padding:0;
-    aspect-ratio:1/1.08;
-    max-width:420px;
-    margin:0 auto;
-    box-shadow:0 30px 70px -20px rgba(0,0,0,0.6);
-  }
-  .hero-card .glow{
-    position:absolute;inset:-40%;
-    background:radial-gradient(circle, rgba(124,92,252,0.35), transparent 60%);
-    opacity:0;transition:opacity .3s ease;
-    pointer-events:none;
-    transform:translateZ(0);
-  }
-  .hero-card:hover .glow{opacity:1;}
-  .hero-card img{
-    width:100%;height:100%;object-fit:cover;
-    transform:translateZ(40px) scale(1.02);
-  }
-  .hero-card .card-tag{
-    position:absolute;bottom:22px;left:22px;right:22px;
-    background:rgba(11,15,25,0.65);
-    backdrop-filter:blur(10px);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:14px 18px;
-    transform:translateZ(70px);
-    font-family:var(--font-mono);
-    font-size:12px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-  }
-  .card-tag .status-dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 8px #4ADE80;display:inline-block;margin-right:6px;}
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            bg: "#07070c",
+            surface: "#0e0e18",
+            primary: "#8b5cf6",
+            secondary: "#06b6d4",
+            accent: "#ec4899",
+            highlight: "#00ff00",
+          },
+          fontFamily: {
+            display: ["'Space Grotesk'", "sans-serif"],
+            body: ["'Inter'", "sans-serif"],
+          },
+          animation: {
+            "spin-slow": "spin 12s linear infinite",
+            "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+            float: "float 6s ease-in-out infinite",
+            "float-delay": "float 6s ease-in-out 2s infinite",
+            blob: "blob 10s infinite",
+          },
+          keyframes: {
+            float: {
+              "0%, 100%": {transform: "translateY(0px)"},
+              "50%": {transform: "translateY(-18px)"},
+            },
+            blob: {
+              "0%, 100%": {transform: "translate(0px, 0px) scale(1)"},
+              "33%": {transform: "translate(30px, -40px) scale(1.1)"},
+              "66%": {transform: "translate(-20px, 20px) scale(0.9)"},
+            },
+          },
+        },
+      },
+    };
+  </script>
 
-  /* ABOUT */
-  .about-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:70px;align-items:start;}
-  .about-card{
-    border-radius:22px;overflow:hidden;border:1px solid var(--line);
-    aspect-ratio:4/5;
-  }
-  .about-card img{width:100%;height:100%;object-fit:cover;}
-  .about-text p{color:var(--muted);line-height:1.85;margin-bottom:18px;font-size:15.5px;}
-  .facts{
-    display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;
-  }
-  .fact{
-    padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);
-  }
-  .fact .k{font-family:var(--font-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
-  .fact .v{font-size:14.5px;font-weight:500;}
-
-  /* SKILLS */
-  .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
-  .skill-card{
-    position:relative;overflow:hidden;
-    padding:26px 22px;border-radius:18px;border:1px solid var(--line);background:var(--surface);
-    transform-style:preserve-3d; transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .35s ease;
-    will-change:transform;
-  }
-  .skill-card:hover{border-color:var(--violet);}
-  .skill-card .glow{
-    position:absolute;inset:-30%;
-    background:radial-gradient(circle, rgba(34,211,238,0.32), transparent 62%);
-    opacity:0;transition:opacity .35s ease;pointer-events:none;z-index:0;
-  }
-  .skill-card .skill-name, .skill-card .bar-track{position:relative;z-index:1;}
-  .skill-name{font-family:var(--font-display);font-size:16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline;}
-  .skill-name span.pct{font-family:var(--font-mono);font-size:13px;color:var(--cyan);}
-  .bar-track{height:6px;border-radius:6px;background:var(--surface-2);overflow:hidden;}
-  .bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--violet),var(--cyan));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);}
-
-  /* RESUME / TIMELINE */
-  .timeline{position:relative;max-width:760px;margin-left:auto;margin-right:auto;}
-  .timeline::before{
-    content:'';position:absolute;left:8px;top:6px;bottom:6px;width:1px;
-    background:linear-gradient(to bottom, var(--violet), var(--cyan), transparent);
-  }
-  .t-item{position:relative;padding-left:44px;margin-bottom:44px;}
-  .t-item:last-child{margin-bottom:0;}
-  .t-dot{
-    position:absolute;left:0;top:4px;width:17px;height:17px;border-radius:50%;
-    background:var(--bg);border:2px solid var(--violet);
-    box-shadow:0 0 0 4px rgba(124,92,252,0.15);
-  }
-  .t-period{font-family:var(--font-mono);font-size:12px;color:var(--cyan);margin-bottom:6px;}
-  .t-role{font-size:19px;margin-bottom:4px;}
-  .t-org{color:var(--muted);font-size:13.5px;margin-bottom:14px;font-style:italic;}
-  .t-item ul{color:var(--muted);font-size:14.5px;line-height:1.9;}
-  .t-item li::before{content:'—  ';color:var(--violet);}
-
-  .edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px;}
-  .edu-card{padding:22px;border-radius:16px;border:1px solid var(--line);background:var(--surface);}
-  .edu-card .t-period{margin-bottom:10px;}
-  .edu-card h4{font-size:15.5px;margin-bottom:6px;line-height:1.4;}
-  .edu-card p{color:var(--muted);font-size:13px;}
-
-  /* STATS */
-  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
-  .stat-num{font-family:var(--font-display);font-size:clamp(32px,4vw,46px);background:linear-gradient(120deg,var(--violet),var(--cyan),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .stat-label{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:0.06em;}
-
-  /* PORTFOLIO */
-  .filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:44px;}
-  .filter-btn{
-    font-family:var(--font-mono);font-size:12.5px;padding:9px 18px;border-radius:100px;
-    border:1px solid var(--line);color:var(--muted);cursor:pointer;background:transparent;transition:.25s ease;
-  }
-  .filter-btn.active{color:#fff;border-color:transparent;background:linear-gradient(120deg,var(--violet),var(--cyan));}
-  .filter-btn:hover{color:var(--text);border-color:var(--cyan);background:var(--surface);}
-  .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  .p-card{
-    position:relative;
-    border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface);
-    transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .3s ease;
-    will-change:transform;
-  }
-  .p-card:hover{border-color:rgba(124,92,252,0.5);}
-  .p-card .glow{
-    position:absolute;inset:-30%;
-    background:radial-gradient(circle, rgba(124,92,252,0.4), transparent 62%);
-    opacity:0;transition:opacity .35s ease;pointer-events:none;z-index:0;
-  }
-  .p-media{aspect-ratio:4/3;overflow:hidden;background:var(--surface-2);position:relative;z-index:1;transform:translateZ(20px);}
-  .p-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
-  .p-card:hover .p-media img{transform:scale(1.08);}
-  .p-body{padding:18px 20px 22px;transform:translateZ(50px);position:relative;z-index:1;}
-  .p-cat{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;color:var(--cyan);}
-  .p-card[data-cat="shopify"] .p-cat{color:#4ADE80;}
-  .p-card[data-cat="webapp"] .p-cat{color:var(--cyan);}
-  .p-card[data-cat="wordpress"] .p-cat{color:var(--violet);}
-  .p-card[data-cat="logo"] .p-cat{color:var(--amber);}
-  .p-card[data-cat="ux"] .p-cat{color:var(--coral);}
-  .p-title{font-size:16.5px;margin-bottom:6px;}
-  .p-desc{color:var(--muted);font-size:13px;}
-  .p-card.hidden{display:none;}
-
-  /* SERVICES */
-  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
-  .service-card{
-    position:relative;overflow:hidden;
-    padding:30px 24px;border-radius:20px;border:1px solid var(--line);background:var(--surface);
-    transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .35s ease;
-    will-change:transform;
-  }
-  .service-card:hover{border-color:var(--coral);}
-  .service-card .glow{
-    position:absolute;inset:-30%;
-    background:radial-gradient(circle, rgba(255,107,157,0.35), transparent 62%);
-    opacity:0;transition:opacity .35s ease;pointer-events:none;z-index:0;
-  }
-  .service-icon{
-    position:relative;z-index:1;
-    width:46px;height:46px;border-radius:12px;margin-bottom:20px;
-    background:linear-gradient(135deg, var(--violet), var(--coral));
-    display:flex;align-items:center;justify-content:center;
-    transform:translateZ(45px);
-  }
-  .service-card h4, .service-card p{position:relative;z-index:1;}
-  .service-icon svg{width:22px;height:22px;stroke:#fff;}
-  .service-card h4{font-size:17px;margin-bottom:10px;}
-  .service-card p{color:var(--muted);font-size:13.5px;line-height:1.7;}
-
-  /* CONTACT */
-  .contact-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:60px;}
-  .contact-info-card{padding:28px;border-radius:20px;border:1px solid var(--line);background:var(--surface);margin-bottom:16px;}
-  .contact-info-card .k{font-family:var(--font-mono);font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;}
-  .contact-info-card .v{font-size:15px;line-height:1.6;}
-  .map-frame{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-top:16px;}
-  .map-frame iframe{width:100%;height:220px;border:0;filter:grayscale(0.4) invert(0.92) contrast(0.9);}
-
-  form.contact-form{display:grid;gap:16px;}
-  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-  input.f, textarea.f{
-    width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line);
-    background:var(--surface);color:var(--text);font-family:var(--font-body);font-size:14.5px;
-    transition:.25s ease;
-  }
-  input.f:focus, textarea.f:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,0.15);}
-  textarea.f{resize:vertical;min-height:140px;}
-  ::placeholder{color:var(--muted);}
-  .submit-btn{justify-self:start;cursor:pointer;}
-  .form-note{font-family:var(--font-mono);font-size:12px;color:var(--muted);}
-
-  footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:12.5px;}
-
-  /* reveal */
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
-  .reveal.in{opacity:1;transform:translateY(0);}
-
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none !important;transition:none !important;}
-  }
-
-  @media (max-width:980px){
-    .hero-grid, .about-grid, .contact-grid{grid-template-columns:1fr;}
-    .skills-grid, .portfolio-grid, .services-grid{grid-template-columns:repeat(2,1fr);}
-    .stats-grid{grid-template-columns:repeat(2,1fr);gap:32px;}
-    .edu-grid{grid-template-columns:1fr;}
-    .nav-links{display:none;}
-    .form-row{grid-template-columns:1fr;}
-  }
-  @media (max-width:600px){
-    section{padding:80px 0;}
-    .skills-grid, .portfolio-grid, .services-grid{grid-template-columns:1fr;}
-    .stats-grid{grid-template-columns:1fr 1fr;}
-  }
-</style>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
 
-<header>
-  <nav class="wrap">
-    <div class="logo"><span class="logo-dot"></span>Arun<span style="color:var(--muted)">.dev</span></div>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#resume">Resume</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#services">Services</a>
-    </div>
-    <a class="nav-cta" href="#contact">Say Hello →</a>
-  </nav>
-</header>
+<body class="bg-bg text-white font-body antialiased overflow-x-hidden">
 
-<section id="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">Chennai, India</div>
-      <h1 class="hero-title">Arun Kumar<br><span class="grad">Michaelraj</span></h1>
-      <div class="hero-role">&gt; Software Developer &amp; UI/UX Designer<span class="cursor"></span></div>
-      <p class="hero-desc">7+ years building responsive web applications, e-commerce platforms and enterprise solutions with Angular, Shopify and WordPress — from pixel to production.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#portfolio">View Work</a>
-        <a class="btn btn-ghost" href="#contact">Get In Touch</a>
-      </div>
-      <div class="hero-socials">
-        <a href="https://wa.me/8667643802" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
-        <a href="https://www.facebook.com/ArunkumarMichaelraj" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-        <a href="https://www.instagram.com/arunkumar_michaelraj/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-        <a href="https://www.behance.net/arunkumar-michaelraj" aria-label="Behance" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h7M2 8v10h4.5a3 3 0 0 0 0-6H2M2 8a3 3 0 0 0 4.5-2.6M15 4h6M14 14a4 4 0 0 1 8 0v1h-8a4 4 0 0 0 8 2"/></svg></a>
-        <a href="https://in.linkedin.com/in/arunkumar-michaelraj" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 0 1 8 0v8"/></svg></a>
-      </div>
-    </div>
-    <div class="tilt-stage">
-      <div class="tilt-card hero-card" id="heroTilt">
-        <div class="glow"></div>
-        <img src="https://arunmichaelraj.netlify.app/assets/img/my-profile-img.jpg" alt="Arun Kumar Michaelraj">
-        <div class="card-tag"><span><span class="status-dot"></span>Available for freelance</span><span>Chennai, IN</span></div>
-      </div>
+  <!-- Preloader -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-bg flex items-center justify-center">
+    <div class="flex flex-col items-center gap-4">
+      <div class="w-14 h-14 border-2 border-white/10 border-t-primary rounded-full animate-spin"></div>
+      <p class="font-display text-sm tracking-[0.3em] text-white/65">LOADING</p>
     </div>
   </div>
-</section>
 
-<section id="about">
-  <div class="wrap about-grid">
-    <div class="reveal about-card">
-      <img src="https://arunmichaelraj.netlify.app/assets/img/my-profile-img.jpg" alt="Arun working">
-    </div>
-    <div class="reveal about-text">
-      <div class="eyebrow">About Me</div>
-      <h2 class="section-title">Designing interfaces, then building them.</h2>
-      <p>I am a results-driven Software Developer currently working at eProdCast Software Private Ltd., Chennai. With nearly 7+ years of experience in web technologies, I've designed and developed business applications, e-commerce platforms, and enterprise solutions.</p>
-      <p>My expertise lies in UI/UX design, responsive web development, and frontend frameworks such as Angular and Bootstrap. I have hands-on experience working with WordPress and Shopify to build and customize dynamic websites and online stores.</p>
-      <p>I focus on delivering clean code, responsive layouts, API integrations, and seamless user experiences across devices.</p>
-      <div class="facts">
-        <div class="fact"><div class="k">Birthday</div><div class="v">12 Sep 1995</div></div>
-        <div class="fact"><div class="k">Degree</div><div class="v">MSc Information Technology</div></div>
-        <div class="fact"><div class="k">Phone</div><div class="v">+91 8667643802</div></div>
-        <div class="fact"><div class="k">Freelance</div><div class="v">Available</div></div>
-        <div class="fact"><div class="k">City</div><div class="v">Chennai, India</div></div>
-        <div class="fact"><div class="k">Email</div><div class="v" style="word-break:break-all;">arunmichealraj78@gmail.com</div></div>
-      </div>
+  <!-- Fixed 3D canvas background -->
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full z-0"></canvas>
+
+  <!-- Cursor glow (desktop only) -->
+  <div id="cursor-glow"
+    class="hidden md:block pointer-events-none fixed z-[60] w-8 h-8 rounded-full border border-primary/60 -translate-x-1/2 -translate-y-1/2 transition-transform duration-150 ease-out">
+  </div>
+
+  <!-- Navbar -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-5">
+      <a href="#home" class="font-display text-xl font-bold tracking-tight">
+        <span class="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">AM</span><span
+          class="text-white">.</span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-10 text-sm font-medium text-white/70">
+        <li><a href="#home" class="nav-link" data-link>Home</a></li>
+        <li><a href="#about" class="nav-link" data-link>About</a></li>
+        <li><a href="#skills" class="nav-link" data-link>Skills</a></li>
+        <li><a href="#experience" class="nav-link" data-link>Experience</a></li>
+        <li><a href="#projects" class="nav-link" data-link>Projects</a></li>
+        <li><a href="#contact" class="nav-link" data-link>Contact</a></li>
+      </ul>
+
+      <a href="#contact"
+        class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:border-primary/60 hover:bg-primary/10 text-sm font-medium transition-all duration-300">
+        Let's Talk <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+
+      <button id="menu-btn" class="md:hidden relative w-9 h-9 flex flex-col items-center justify-center gap-1.5 z-50"
+        aria-label="Toggle menu">
+        <span class="burger-line w-6 h-0.5 bg-white rounded transition-all duration-300"></span>
+        <span class="burger-line w-6 h-0.5 bg-white rounded transition-all duration-300"></span>
+        <span class="burger-line w-4 h-0.5 bg-white rounded transition-all duration-300 self-end"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu"
+    class="fixed inset-0 z-40 md:hidden bg-bg/98 backdrop-blur-xl flex flex-col items-center justify-center gap-8 text-2xl font-display font-semibold translate-x-full transition-transform duration-500 ease-in-out">
+    <a href="#home" class="mobile-link" data-link>Home</a>
+    <a href="#about" class="mobile-link" data-link>About</a>
+    <a href="#skills" class="mobile-link" data-link>Skills</a>
+    <a href="#experience" class="mobile-link" data-link>Experience</a>
+    <a href="#projects" class="mobile-link" data-link>Projects</a>
+    <a href="#contact" class="mobile-link" data-link>Contact</a>
+    <div class="flex gap-6 mt-6 text-lg text-white/75">
+      <a href="https://in.linkedin.com/in/arunkumar-michaelraj" target="_blank" rel="noopener"
+        class="hover:text-primary transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://behance.net/arunkumar-michaelraj" target="_blank" rel="noopener"
+        class="hover:text-primary transition-colors"><i class="fa-brands fa-behance"></i></a>
+      <a href="https://instagram.com/arunkumar_michaelraj" target="_blank" rel="noopener"
+        class="hover:text-primary transition-colors"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://facebook.com/ArunkumarMichaelraj" target="_blank" rel="noopener"
+        class="hover:text-primary transition-colors"><i class="fa-brands fa-facebook"></i></a>
     </div>
   </div>
-</section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">Capabilities</div>
-      <h2 class="section-title">Skills &amp; tools</h2>
-      <p class="section-sub">A frontend-first toolkit sharpened across 7+ years of client work, from static brochure sites to full e-commerce builds.</p>
-    </div>
-    <div class="skills-grid reveal" id="skillsGrid">
-      <div class="skill-card"><div class="glow"></div><div class="skill-name">HTML <span class="pct">95%</span></div><div class="bar-track"><div class="bar-fill" data-w="95"></div></div></div>
-      <div class="skill-card"><div class="glow"></div><div class="skill-name">CSS <span class="pct">90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
-      <div class="skill-card"><div class="glow"></div><div class="skill-name">JavaScript <span class="pct">80%</span></div><div class="bar-track"><div class="bar-fill" data-w="80"></div></div></div>
-      <div class="skill-card"><div class="glow"></div><div class="skill-name">Shopify <span class="pct">70%</span></div><div class="bar-track"><div class="bar-fill" data-w="70"></div></div></div>
-      <div class="skill-card"><div class="glow"></div><div class="skill-name">TypeScript <span class="pct">70%</span></div><div class="bar-track"><div class="bar-fill" data-w="70"></div></div></div>
-      <div class="skill-card"><div class="glow"></div><div class="skill-name">WordPress <span class="pct">80%</span></div><div class="bar-track"><div class="bar-fill" data-w="80"></div></div></div>
-      <div class="skill-card"><div class="glow"></div><div class="skill-name">Photoshop <span class="pct">70%</span></div><div class="bar-track"><div class="bar-fill" data-w="70"></div></div></div>
-      <div class="skill-card"><div class="glow"></div><div class="skill-name">Canva <span class="pct">80%</span></div><div class="bar-track"><div class="bar-fill" data-w="80"></div></div></div>
-    </div>
-  </div>
-</section>
+  <main class="relative z-10">
 
-<section id="resume">
-  <div class="wrap">
-    <div class="reveal" style="text-align:center;">
-      <div class="eyebrow" style="justify-content:center;">Career</div>
-      <h2 class="section-title">Resume</h2>
-      <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:center;">Professional experience and education.</p>
-    </div>
-    <div class="timeline reveal">
-      <div class="t-item">
-        <div class="t-dot"></div>
-        <div class="t-period">2021 — Present</div>
-        <div class="t-role">Software Developer</div>
-        <div class="t-org">eProdCast Software Private Limited · Chennai</div>
-        <ul>
-          <li>Developed frontend and backend solutions for web applications.</li>
-          <li>Maintained development code using version control systems.</li>
-          <li>Designed logos, brochures, and company profiles.</li>
-          <li>Worked with frontend frameworks such as Angular and Ionic.</li>
-          <li>Converted HTML designs to Angular and integrated forms with APIs.</li>
-        </ul>
+    <!-- HERO -->
+    <section id="home" class="relative min-h-screen flex items-center px-6 pt-28 pb-16">
+      <!-- decorative blobs -->
+      <div
+        class="pointer-events-none absolute top-1/4 left-[8%] w-72 h-72 bg-primary/30 rounded-full blur-[100px] animate-blob">
       </div>
-      <div class="t-item">
-        <div class="t-dot"></div>
-        <div class="t-period">2019 — 2021</div>
-        <div class="t-role">Front-End UI Developer</div>
-        <div class="t-org">Sigmatix Infotech Private Limited · Puducherry</div>
-        <ul>
-          <li>Developed frontend and backend solutions for web applications.</li>
-          <li>Designed logos, company brochures, and company profiles.</li>
-          <li>Worked with frontend frameworks such as Angular.</li>
-          <li>Converted HTML designs to Angular and integrated forms with APIs.</li>
-        </ul>
-      </div>
-      <div class="t-item">
-        <div class="t-dot"></div>
-        <div class="t-period">2018 — 2019</div>
-        <div class="t-role">Junior Web Designer</div>
-        <div class="t-org">OceanQ · Coimbatore</div>
-        <ul>
-          <li>Developed web applications for various business needs.</li>
-          <li>Created and maintained company static websites.</li>
-          <li>Designed logos, brochures, and company profiles.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="edu-grid reveal">
-      <div class="edu-card">
-        <div class="t-period">2016 — 2018</div>
-        <h4>Master of Science, Information Technology</h4>
-        <p>Bishop Heber College — Trichy</p>
-      </div>
-      <div class="edu-card">
-        <div class="t-period">2013 — 2016</div>
-        <h4>Bachelor of Science, Information Technology</h4>
-        <p>Srinivasan College of Arts and Science — Perambalur</p>
-      </div>
-      <div class="edu-card">
-        <div class="t-period">2012 — 2013</div>
-        <h4>HSC, Computer Science</h4>
-        <p>S D Eaden Mat Hr Sec School — Vadalur</p>
-      </div>
-    </div>
-  </div>
-</section>
+      <div
+        class="pointer-events-none absolute bottom-1/4 right-[8%] w-80 h-80 bg-secondary/20 rounded-full blur-[100px] animate-blob"
+        style="animation-delay:3s"></div>
 
-<section id="stats">
-  <div class="wrap">
-    <div class="stats-grid reveal">
-      <div><div class="stat-num" data-count="7">0</div><div class="stat-label">Years Experience</div></div>
-      <div><div class="stat-num" data-count="20">0</div><div class="stat-label">Projects Shipped</div></div>
-      <div><div class="stat-num" data-count="3">0</div><div class="stat-label">Companies</div></div>
-      <div><div class="stat-num" data-count="6">0</div><div class="stat-label">Core Tools</div></div>
-    </div>
-  </div>
-</section>
+      <div class="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-14 items-center">
+        <div data-reveal>
+          <p
+            class="inline-flex items-center gap-2 text-sm font-medium text-highlight/90 bg-highlight/10 border border-highlight/20 rounded-full px-4 py-1.5 mb-6">
+            <span class="w-2 h-2 rounded-full bg-highlight animate-pulse"></span>
+            Available for freelance work
+          </p>
 
-<section id="portfolio">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">Selected Work</div>
-      <h2 class="section-title">Portfolio</h2>
-      <p class="section-sub">Web applications, WordPress builds, Shopify storefronts and brand marks — a mix of shipped client work and UX case studies.</p>
-    </div>
-    <div class="filter-bar reveal">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="shopify">Shopify</button>
-      <button class="filter-btn" data-filter="webapp">Web Application</button>
-      <button class="filter-btn" data-filter="wordpress">WordPress</button>
-      <button class="filter-btn" data-filter="logo">Logo Design</button>
-      <button class="filter-btn" data-filter="ux">UX Design</button>
-    </div>
-    <div class="portfolio-grid reveal" id="portfolioGrid">
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] mb-5">
+            Hi, I'm <span
+              class="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">Arun Kumar
+              Michaelraj</span>
+          </h1>
 
-      <a class="p-card" data-cat="shopify" href="https://arunmichaelraj.netlify.app/assets/img/portfolio/shopify/iris.png" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/shopify/iris.png" alt="Iris Art Logo"></div>
-        <div class="p-body"><div class="p-cat">Shopify</div><div class="p-title">Iris Art Logo</div><div class="p-desc">Brand mark for a Shopify storefront.</div></div>
-      </a>
+          <h2 class="text-xl sm:text-2xl text-white/70 font-medium mb-6 h-8">
+            <span id="typed-role" class="border-r-2 border-primary pr-1"></span>
+          </h2>
 
-      <a class="p-card" data-cat="shopify" href="https://arunmichaelraj.netlify.app/assets/img/portfolio/shopify/kv.png" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/shopify/kv.png" alt="KV"></div>
-        <div class="p-body"><div class="p-cat">Shopify</div><div class="p-title">KV</div><div class="p-desc">Branding for a Shopify project.</div></div>
-      </a>
+          <p class="text-white/75 text-base sm:text-lg leading-relaxed max-w-lg mb-9">
+            "Designing interfaces, then building them." 8+ years of experience across UI/UX design,
+            responsive web development, and frontend frameworks — currently building products at
+            eProdCast Software in Chennai, India.
+          </p>
 
-      <a class="p-card" data-cat="webapp" href="https://arunmichaelraj.netlify.app/assets/img/portfolio/website/norand.webp" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/website/norand.webp" alt="Norand Software"></div>
-        <div class="p-body"><div class="p-cat">Web Application</div><div class="p-title">Norand Software</div><div class="p-desc">Company website design and build.</div></div>
-      </a>
+          <div class="flex flex-wrap gap-4">
+            <a href="#projects"
+              class="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-primary to-secondary font-semibold text-sm hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all duration-300">
+              View My Work
+              <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+            </a>
+            <a href="#contact"
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/15 hover:border-white/40 hover:bg-white/5 font-semibold text-sm transition-all duration-300">
+              Get In Touch
+            </a>
+          </div>
 
-      <a class="p-card" data-cat="webapp" href="https://popupgo.com/" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="assets/img/portfolio/website/Screenshot 2026-08-05 122726.png" alt="PopupGo"></div>
-        <div class="p-body"><div class="p-cat">Web Application</div><div class="p-title">PopupGo</div><div class="p-desc">Landing page.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="webapp" href="https://zenergycom.com/tall-pines/" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/website/tallpines.png" alt="Tall Pines"></div>
-        <div class="p-body"><div class="p-cat">Web Application</div><div class="p-title">Norand Software</div><div class="p-desc">Company website design and build.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="webapp" href="https://arunmichaelraj.netlify.app/assets/img/portfolio/website/tabg.jpg" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/website/tabg.jpg" alt="TabG"></div>
-        <div class="p-body"><div class="p-cat">Web Application</div><div class="p-title">TabG</div><div class="p-desc">User adding form screen.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="webapp" href="https://arunmichaelraj.netlify.app/assets/img/portfolio/website/tabg1.webp" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/website/tabg1.webp" alt="TabG Website"></div>
-        <div class="p-body"><div class="p-cat">Web Application</div><div class="p-title">TabG Website</div><div class="p-desc">TabG e-commerce website.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="webapp" href="https://zenergycom.com/MDF/en/" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/website/mdf.png" alt="MDF Website"></div>
-        <div class="p-body"><div class="p-cat">Web Application</div><div class="p-title">MDF Website</div><div class="p-desc">Uniboard MDF product website.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="webapp" href="https://www.uniboard.com/en/origins" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/website/origin.png" alt="Origin Website"></div>
-        <div class="p-body"><div class="p-cat">Web Application</div><div class="p-title">Origin Website</div><div class="p-desc">Uniboard Origin product website.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="wordpress" href="https://zenergycom.com/adlink/" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/wordpress/a&d link.png" alt="Zenergycom A&D Link"></div>
-        <div class="p-body"><div class="p-cat">WordPress</div><div class="p-title">Zenergycom A&amp;D Link</div><div class="p-desc">Landing page build.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="wordpress" href="https://nextsupply.ca/tshirt-contest-2026/" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/wordpress/nextsupply1.png" alt="NextSupply T-Shirt QR code Contest Entry Form"></div>
-        <div class="p-body"><div class="p-cat">WordPress</div><div class="p-title">NextSupply Contest</div><div class="p-desc">Contest open to NEXT Customers 2026.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="wordpress" href="https://nextsupply.ca/2025tshirt/" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/wordpress/nextsupply.png" alt="NextSupply Contest Entry Form"></div>
-        <div class="p-body"><div class="p-cat">WordPress</div><div class="p-title">NextSupply Contest</div><div class="p-desc">Contest entry form landing page.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="wordpress" href="https://hettichdesign.com/chapter-1/" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/wordpress/hettich.png" alt="Hettich Design"></div>
-        <div class="p-body"><div class="p-cat">WordPress</div><div class="p-title">Hettich Design — Ch.1</div><div class="p-desc">Landing page, chapter one.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="wordpress" href="https://hettichdesign.com/chapter-2/" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/wordpress/hettich1.png" alt="Hettich Design chapter 2"></div>
-        <div class="p-body"><div class="p-cat">WordPress</div><div class="p-title">Hettich Design — Ch.2</div><div class="p-desc">Landing page, chapter two.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="wordpress" href="https://expodesign.ca/en/exhibitors/" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/wordpress/expodesign.png" alt="Expo Design"></div>
-        <div class="p-body"><div class="p-cat">WordPress</div><div class="p-title">Expo Design</div><div class="p-desc">Exhibitors landing page.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="logo" href="https://www.youtube.com/@AntuVlogDiaries" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/logo/Antuvlog.png" alt="Antu Vlog Diaries"></div>
-        <div class="p-body"><div class="p-cat">Logo Design</div><div class="p-title">Antu Vlog Diaries</div><div class="p-desc">YouTube channel branding.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="logo" href="https://www.instagram.com/_.crazy._.2k._.bgm._" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/logo/Logo crazy bmg1.png" alt="Crazy 2k Bgm"></div>
-        <div class="p-body"><div class="p-cat">Logo Design</div><div class="p-title">Crazy 2k Bgm</div><div class="p-desc">Instagram music page logo.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="logo" href="https://www.instagram.com/_.crazy._.2k._.pics._" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/logo/Logo crazy2.png" alt="Crazy 2k Pics"></div>
-        <div class="p-body"><div class="p-cat">Logo Design</div><div class="p-title">Crazy 2k Pics</div><div class="p-desc">Instagram picture page logo.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="ux" href="https://www.behance.net/gallery/83427277/Robotics-Case-Studies-document-for-Zogx" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/ux/1.webp" alt="Zogx Robotics"></div>
-        <div class="p-body"><div class="p-cat">UX Design</div><div class="p-title">Zogx — Robotics</div><div class="p-desc">Case study document.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="ux" href="https://www.behance.net/gallery/83403817/Artificial-Intelligence-Case-Studies-document-for-Zogx" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/ux/2.jpg" alt="Zogx AI"></div>
-        <div class="p-body"><div class="p-cat">UX Design</div><div class="p-title">Zogx — AI</div><div class="p-desc">Case study document.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="ux" href="https://www.behance.net/gallery/83458597/Mobile-Application-Screen-for-Zogx-Clients" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/ux/3.webp" alt="Zogx Mobile"></div>
-        <div class="p-body"><div class="p-cat">UX Design</div><div class="p-title">Zogx — Mobile</div><div class="p-desc">Mobile app screens.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="ux" href="https://www.behance.net/gallery/83432391/Website-Portfolio-Design-for-OceanQ" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/ux/4.webp" alt="HiQ Electronics"></div>
-        <div class="p-body"><div class="p-cat">UX Design</div><div class="p-title">HiQ — Electronics</div><div class="p-desc">Portfolio design for OceanQ.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="ux" href="https://www.behance.net/gallery/83427041/Internet-of-Things-(IOT)-Case-Studies-document-for-Zogx" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/ux/5.webp" alt="Zogx IOT"></div>
-        <div class="p-body"><div class="p-cat">UX Design</div><div class="p-title">Zogx — IOT</div><div class="p-desc">Case study document.</div></div>
-      </a>
-
-      <a class="p-card" data-cat="ux" href="https://www.behance.net/gallery/83427499/Web-Application-Case-Studies-document-for-Zogx" target="_blank" rel="noopener"><div class="glow"></div>
-        <div class="p-media"><img src="https://arunmichaelraj.netlify.app/assets/img/portfolio/ux/6.webp" alt="Zogx WebApp"></div>
-        <div class="p-body"><div class="p-cat">UX Design</div><div class="p-title">Zogx — WebApp</div><div class="p-desc">Case study document.</div></div>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<section id="services">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">What I Offer</div>
-      <h2 class="section-title">Services</h2>
-      <p class="section-sub">Specialized design and development services to sharpen your brand's digital presence.</p>
-    </div>
-    <div class="services-grid reveal">
-      <div class="service-card"><div class="glow"></div>
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></div>
-        <h4>Website Design</h4>
-        <p>Intuitive, responsive web applications tailored to your business needs — user-centric interfaces that are functional and visually appealing.</p>
-      </div>
-      <div class="service-card"><div class="glow"></div>
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
-        <h4>Web Application</h4>
-        <p>End-to-end application builds with clean architecture, API integrations, and interfaces designed for real workflows.</p>
-      </div>
-      <div class="service-card"><div class="glow"></div>
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18zM3 12h18"/></svg></div>
-        <h4>WordPress Design</h4>
-        <p>Custom WordPress websites and applications that are user-friendly, responsive, and tailored to your needs.</p>
-      </div>
-      <div class="service-card"><div class="glow"></div>
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 22h20L12 2z"/></svg></div>
-        <h4>Logo Design</h4>
-        <p>Unique, impactful logos that reflect your brand's identity and effectively communicate its values.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap contact-grid">
-    <div class="reveal">
-      <div class="eyebrow">Get In Touch</div>
-      <h2 class="section-title">Let's build something.</h2>
-      <p class="section-sub">Looking forward to hearing from you — reach out and say hello.</p>
-      <div class="contact-info-card"><div class="k">Address</div><div class="v">No:295, Kamaraj Nagar, Sepalanatham, Neyveli-2, Viruthachalam (TK), Cuddalore</div></div>
-      <div class="contact-info-card"><div class="k">Call Us</div><div class="v">+91 8667643802</div></div>
-      <div class="contact-info-card"><div class="k">Email Us</div><div class="v">arunmichealraj78@gmail.com</div></div>
-      <div class="map-frame">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d894.5612730133236!2d79.52216726953887!3d11.545201313261595!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTHCsDMyJzQyLjciTiA3OcKwMzEnMjIuMSJF!5e1!3m2!1sen!2sin!4v1719405571781!5m2!1sen!2sin" loading="lazy"></iframe>
-      </div>
-    </div>
-    <div class="reveal">
-      <form class="contact-form" onsubmit="handleSubmit(event)">
-        <div class="form-row">
-          <input class="f" type="text" placeholder="Your Name" required>
-          <input class="f" type="email" placeholder="Your Email" required>
+          <div class="flex gap-5 mt-10 text-white/50">
+            <a href="https://in.linkedin.com/in/arunkumar-michaelraj" target="_blank" rel="noopener"
+              class="hover:text-primary hover:-translate-y-1 transition-all duration-300 text-lg"><i
+                class="fa-brands fa-linkedin"></i></a>
+            <a href="https://behance.net/arunkumar-michaelraj" target="_blank" rel="noopener"
+              class="hover:text-primary hover:-translate-y-1 transition-all duration-300 text-lg"><i
+                class="fa-brands fa-behance"></i></a>
+            <a href="https://instagram.com/arunkumar_michaelraj" target="_blank" rel="noopener"
+              class="hover:text-primary hover:-translate-y-1 transition-all duration-300 text-lg"><i
+                class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/8667643802" target="_blank" rel="noopener"
+              class="hover:text-primary hover:-translate-y-1 transition-all duration-300 text-lg"><i
+                class="fa-brands fa-whatsapp"></i></a>
+            <a href="mailto:arunmichealraj78@gmail.com"
+              class="hover:text-primary hover:-translate-y-1 transition-all duration-300 text-lg"><i
+                class="fa-solid fa-envelope"></i></a>
+          </div>
         </div>
-        <input class="f" type="text" placeholder="Subject" required>
-        <textarea class="f" placeholder="Message" required></textarea>
-        <button class="btn btn-primary submit-btn" type="submit">Send Message →</button>
-        <div class="form-note" id="formNote"></div>
-      </form>
-    </div>
-  </div>
-</section>
 
-<footer>
-  © 2026 Arun Kumar Michaelraj — Built with care in Chennai.
-</footer>
+        <!-- Hero visual: floating glass card / avatar ring -->
+        <div class="relative hidden md:flex items-center justify-center" data-reveal data-reveal-delay="150">
+          <div class="relative w-80 h-80 lg:w-96 lg:h-96">
+            <div
+              class="absolute inset-0 rounded-full bg-gradient-to-tr from-primary via-secondary to-accent opacity-30 blur-2xl animate-pulse-slow">
+            </div>
+            <div class="absolute inset-0 rounded-full border border-white/10 animate-spin-slow"></div>
+            <div class="absolute inset-6 rounded-full border border-dashed border-white/10"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div
+                class="w-56 h-56 lg:w-64 lg:h-64 rounded-full bg-surface/80 border border-white/10 backdrop-blur-xl flex items-center justify-center overflow-hidden animate-float">
+                <img src="assets/img/my-profile-img.jpg" alt="Arun Kumar Michaelraj">
+              </div>
+            </div>
+            <div
+              class="absolute -top-2 right-6 px-4 py-2 rounded-2xl bg-surface/90 border border-white/10 backdrop-blur-xl text-xs font-medium shadow-xl animate-float">
+              <i class="fa-solid fa-code text-primary mr-1"></i> Clean Code
+            </div>
+            <div
+              class="absolute bottom-4 -left-6 px-4 py-2 rounded-2xl bg-surface/90 border border-white/10 backdrop-blur-xl text-xs font-medium shadow-xl animate-float-delay">
+              <i class="fa-solid fa-cubes text-secondary mr-1"></i> 3D / WebGL
+            </div>
+          </div>
+        </div>
+      </div>
 
-<script>
-  // reveal on scroll
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.classList.add('in');
-        if(e.target.id === 'skillsGrid'){ animateBars(); }
-        if(e.target.querySelector && e.target.querySelector('.stat-num')){ animateStats(e.target); }
-        io.unobserve(e.target);
-      }
-    });
-  },{threshold:0.15});
-  revealEls.forEach(el=>io.observe(el));
+      <a href="#about"
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 hover:text-white/70 transition-colors"
+        aria-label="Scroll down">
+        <i class="fa-solid fa-chevron-down animate-bounce"></i>
+      </a>
+    </section>
 
-  function animateBars(){
-    document.querySelectorAll('.bar-fill').forEach(b=>{
-      requestAnimationFrame(()=>{ b.style.width = b.dataset.w + '%'; });
-    });
-  }
+    <!-- ABOUT -->
+    <section id="about" class="relative py-28 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16" data-reveal>
+          <p class="text-sm font-semibold tracking-[0.25em] text-primary/80 mb-3">ABOUT ME</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold">Who I Am</h2>
+        </div>
 
-  function animateStats(container){
-    container.querySelectorAll('.stat-num').forEach(el=>{
-      const target = parseInt(el.dataset.count,10);
-      let cur = 0;
-      const step = Math.max(1, Math.round(target/40));
-      const t = setInterval(()=>{
-        cur += step;
-        if(cur>=target){cur=target; clearInterval(t);}
-        el.textContent = cur;
-      },30);
-    });
-  }
+        <div class="grid md:grid-cols-5 gap-12 items-center">
+          <div class="md:col-span-2 relative" data-reveal>
+            <div class="relative mx-auto w-64 h-64 sm:w-72 sm:h-72">
+              <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/40 to-secondary/40 rotate-6">
+              </div>
+              <div
+                class="absolute inset-0 rounded-3xl bg-surface border border-white/10 -rotate-3 overflow-hidden flex items-center justify-center">
+                <img src="assets/img/my-profile-img.jpg" alt="Arun Kumar Michaelraj">
+              </div>
+            </div>
+          </div>
 
-  // 3D tilt + jump effect
-  function attachTilt(el, opts={}){
-    const intensity = opts.intensity ?? 14;
-    const persp = opts.perspective ?? 800;
-    const lift = opts.lift ?? 30;
-    const scale = opts.scale ?? 1.05;
-    const shadowColor = opts.shadowColor ?? '124,92,252';
-    let rect;
+          <div class="md:col-span-3" data-reveal data-reveal-delay="150">
+            <h3 class="font-display text-2xl font-bold mb-4">Arun Kumar Michaelraj — Software Developer &amp; UI/UX
+              Designer</h3>
+            <p class="text-white/75 leading-relaxed mb-4">
+              Based in Chennai, India, I specialize in UI/UX design, responsive web development, and
+              frontend frameworks. I currently work at eProdCast Software Private Ltd., building
+              frontend and backend solutions with Angular and Ionic, handling API integrations, and
+              designing brand assets like logos and brochures along the way.
+            </p>
+            <p class="text-white/75 leading-relaxed mb-8">
+              Over 8+ years I've worked across agencies and product teams — from Junior Web Designer
+              at OceanQ, to Front-End UI Developer at Sigmatix Infotech, to my current role — shipping
+              everything from WordPress landing pages and Shopify stores to full Angular web apps and
+              UX case studies.
+            </p>
 
-    el.addEventListener('mouseenter', ()=>{
-      rect = el.getBoundingClientRect();
-      el.style.zIndex = 10;
-      const glow = el.querySelector('.glow');
-      if(glow) glow.style.opacity = 1;
-    });
-    el.addEventListener('mousemove', (e)=>{
-      if(!rect) rect = el.getBoundingClientRect();
-      const x = (e.clientX - rect.left)/rect.width - 0.5;
-      const y = (e.clientY - rect.top)/rect.height - 0.5;
-      el.style.transform = `perspective(${persp}px) rotateY(${x*intensity}deg) rotateX(${-y*intensity}deg) translateY(-10px) translateZ(${lift}px) scale(${scale})`;
-      el.style.boxShadow = `${-x*36}px ${-y*36 + 26}px 55px -14px rgba(${shadowColor},0.5)`;
-      const glow = el.querySelector('.glow');
-      if(glow){ glow.style.transform = `translate(${x*50}px, ${y*50}px)`; }
-    });
-    el.addEventListener('mouseleave', ()=>{
-      el.style.transform = `perspective(${persp}px) rotateY(0deg) rotateX(0deg) translateY(0) translateZ(0) scale(1)`;
-      el.style.boxShadow = '';
-      el.style.zIndex = 1;
-      const glow = el.querySelector('.glow');
-      if(glow) glow.style.opacity = 0;
-    });
-  }
+            <div class="grid grid-cols-3 gap-4 mb-8">
+              <div class="text-center p-4 rounded-2xl bg-surface/60 border border-white/10">
+                <p class="font-display text-2xl sm:text-3xl font-bold text-primary counter" data-target="8">0</p>
+                <p class="text-xs text-white/65 mt-1">Years Exp.</p>
+              </div>
+              <div class="text-center p-4 rounded-2xl bg-surface/60 border border-white/10">
+                <p class="font-display text-2xl sm:text-3xl font-bold text-secondary counter" data-target="19">0</p>
+                <p class="text-xs text-white/65 mt-1">Projects</p>
+              </div>
+              <div class="text-center p-4 rounded-2xl bg-surface/60 border border-white/10">
+                <p class="font-display text-2xl sm:text-3xl font-bold text-accent counter" data-target="41">0</p>
+                <p class="text-xs text-white/65 mt-1">Skills</p>
+              </div>
+            </div>
 
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches === false){
-    attachTilt(document.getElementById('heroTilt'), {intensity:16, perspective:1000, lift:60, scale:1.04, shadowColor:'124,92,252'});
-    document.querySelectorAll('.skill-card').forEach(el=>attachTilt(el, {intensity:12, perspective:700, lift:22, scale:1.045, shadowColor:'34,211,238'}));
-    document.querySelectorAll('.p-card').forEach(el=>attachTilt(el, {intensity:16, perspective:800, lift:35, scale:1.06, shadowColor:'124,92,252'}));
-    document.querySelectorAll('.service-card').forEach(el=>attachTilt(el, {intensity:12, perspective:700, lift:24, scale:1.05, shadowColor:'255,107,157'}));
-  }
+            <a href="assets/resume/Arun_Resume.pdf" target="_blank"
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/5 border border-white/15 hover:border-primary/60 hover:bg-primary/10 font-semibold text-sm transition-all duration-300">
+              <i class="fa-solid fa-download"></i> Download Resume
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  // portfolio filter
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('.p-card');
-  filterBtns.forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      filterBtns.forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-      const f = btn.dataset.filter;
-      cards.forEach(c=>{
-        c.classList.toggle('hidden', f!=='all' && c.dataset.cat !== f);
-      });
-    });
-  });
+    <!-- SKILLS -->
+    <section id="skills" class="relative py-28 px-6 bg-surface/30">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16" data-reveal>
+          <p class="text-sm font-semibold tracking-[0.25em] text-primary/80 mb-3">SKILLS</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold">What I Work With</h2>
+        </div>
 
-  function handleSubmit(e){
-    e.preventDefault();
-    document.getElementById('formNote').textContent = 'Your message has been sent. Thank you!';
-    e.target.reset();
-  }
-</script>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            class="rounded-2xl bg-surface/60 border border-white/10 p-6 hover:border-primary/40 transition-colors duration-300"
+            data-reveal>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center"><i
+                  class="fa-solid fa-laptop-code"></i></span>
+              <h3 class="font-display font-semibold">Frontend</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">Angular</span>
+              <span class="tech-tag">Bootstrap</span>
+              <span class="tech-tag">Tailwind CSS</span>
+              <span class="tech-tag">Responsive UI</span>
+            </div>
+          </div>
 
+          <div
+            class="rounded-2xl bg-surface/60 border border-white/10 p-6 hover:border-secondary/40 transition-colors duration-300"
+            data-reveal data-reveal-delay="50">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center"><i
+                  class="fa-solid fa-cart-shopping"></i></span>
+              <h3 class="font-display font-semibold">CMS / E-commerce</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-tag">WordPress</span>
+              <span class="tech-tag">Elementor</span>
+              <span class="tech-tag">WooCommerce</span>
+              <span class="tech-tag">Shopify</span>
+              <span class="tech-tag">Shopify Liquid</span>
+            </div>
+          </div>
+
+          <div
+            class="rounded-2xl bg-surface/60 border border-white/10 p-6 hover:border-accent/40 transition-colors duration-300"
+            data-reveal data-reveal-delay="100">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center"><i
+                  class="fa-solid fa-server"></i></span>
+              <h3 class="font-display font-semibold">Backend / APIs</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">REST APIs</span>
+              <span class="tech-tag">GraphQL</span>
+              <span class="tech-tag">API Integrations</span>
+              <span class="tech-tag">Webhooks</span>
+            </div>
+          </div>
+
+          <div
+            class="rounded-2xl bg-surface/60 border border-white/10 p-6 hover:border-primary/40 transition-colors duration-300"
+            data-reveal data-reveal-delay="150">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center"><i
+                  class="fa-solid fa-plug"></i></span>
+              <h3 class="font-display font-semibold">Integrations</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-tag">Brevo</span>
+              <span class="tech-tag">Mailchimp</span>
+              <span class="tech-tag">Klaviyo</span>
+              <span class="tech-tag">Gravity Forms</span>
+              <span class="tech-tag">Razorpay</span>
+              <span class="tech-tag">PhonePe</span>
+              <span class="tech-tag">Freshdesk</span>
+              <span class="tech-tag">HubSpot</span>
+            </div>
+          </div>
+
+          <div
+            class="rounded-2xl bg-surface/60 border border-white/10 p-6 hover:border-secondary/40 transition-colors duration-300"
+            data-reveal data-reveal-delay="200">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center"><i
+                  class="fa-solid fa-gears"></i></span>
+              <h3 class="font-display font-semibold">Automation / DevOps</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-tag">n8n</span>
+              <span class="tech-tag">Git</span>
+              <span class="tech-tag">GitHub</span>
+              <span class="tech-tag">SVN</span>
+              <span class="tech-tag">AWS EC2</span>
+              <span class="tech-tag">SFTP/FTP</span>
+              <span class="tech-tag">Docker</span>
+            </div>
+          </div>
+
+          <div
+            class="rounded-2xl bg-surface/60 border border-white/10 p-6 hover:border-accent/40 transition-colors duration-300"
+            data-reveal data-reveal-delay="250">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center"><i
+                  class="fa-solid fa-palette"></i></span>
+              <h3 class="font-display font-semibold">Design</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-tag">UI/UX</span>
+              <span class="tech-tag">Adobe Photoshop</span>
+              <span class="tech-tag">Adobe Illustrator</span>
+              <span class="tech-tag">Responsive Design Systems</span>
+            </div>
+          </div>
+
+          <div
+            class="rounded-2xl bg-surface/60 border border-white/10 p-6 hover:border-primary/40 transition-colors duration-300 sm:col-span-2 lg:col-span-1"
+            data-reveal>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center"><i
+                  class="fa-solid fa-database"></i></span>
+              <h3 class="font-display font-semibold">Database / Tools</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-tag">MySQL</span>
+              <span class="tech-tag">WAMP</span>
+              <span class="tech-tag">XAMPP</span>
+              <span class="tech-tag">MS Office</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="relative py-28 px-6 bg-surface/30">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16" data-reveal>
+          <p class="text-sm font-semibold tracking-[0.25em] text-primary/80 mb-3">EXPERIENCE</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold">Where I've Worked</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-12">
+          <div class="lg:col-span-2 space-y-10">
+            <div class="relative pl-8 border-l border-white/10" data-reveal>
+              <span
+                class="absolute -left-[7px] top-1 w-3.5 h-3.5 rounded-full bg-primary shadow-[0_0_12px_rgba(139,92,246,0.7)]"></span>
+              <p class="text-xs font-semibold text-primary/80 mb-1 tracking-wide">AUGUST 2021 – PRESENT</p>
+              <h3 class="font-display text-lg font-bold mb-1">Software Developer</h3>
+              <p class="text-sm text-white/55 mb-3">eProdCast Software Private Limited — Chennai</p>
+              <ul class="space-y-2 text-sm text-white/65 leading-relaxed list-disc list-inside">
+                <li>Develop and maintain responsive websites, business applications and e-commerce solutions using
+                  WordPress, Shopify, Angular, JavaScript, TypeScript, HTML and CSS.</li>
+                <li>Convert UI/UX designs into responsive, production-ready interfaces with attention to accessibility,
+                  browser compatibility and mobile layouts.</li>
+                <li>Build and customize WordPress sites using Elementor, WooCommerce, custom CSS/JavaScript and
+                  third-party integrations.</li>
+                <li>Develop Shopify customizations using Liquid, metafields, collections, product templates and Shopify
+                  Admin GraphQL APIs.</li>
+                <li>Integrate marketing and business platforms including Brevo, Mailchimp, Klaviyo, Gravity Forms,
+                  Freshdesk and HubSpot.</li>
+                <li>Develop Node.js automation and data-sync workflows, including FTP/SFTP processing, product
+                  price/inventory synchronization and scheduled jobs.</li>
+                <li>Work with AWS EC2, Docker, Git/GitHub and deployment/debugging workflows.</li>
+                <li>Troubleshoot production issues, optimize website performance, resolve responsive/browser issues and
+                  deliver client-requested enhancements.</li>
+              </ul>
+            </div>
+
+            <div class="relative pl-8 border-l border-white/10" data-reveal data-reveal-delay="100">
+              <span
+                class="absolute -left-[7px] top-1 w-3.5 h-3.5 rounded-full bg-secondary shadow-[0_0_12px_rgba(6,182,212,0.7)]"></span>
+              <p class="text-xs font-semibold text-secondary/80 mb-1 tracking-wide">AUGUST 2019 – AUGUST 2021</p>
+              <h3 class="font-display text-lg font-bold mb-1">Front-End UI Developer</h3>
+              <p class="text-sm text-white/55 mb-3">Sigmatix Infotech Private Limited — Puducherry</p>
+              <ul class="space-y-2 text-sm text-white/65 leading-relaxed list-disc list-inside">
+                <li>Developed frontend web applications and converted HTML designs into Angular applications.</li>
+                <li>Integrated web forms and frontend components with APIs and maintained code using version control.
+                </li>
+                <li>Built responsive static and dynamic websites using HTML, CSS, JavaScript, Bootstrap and Angular.
+                </li>
+                <li>Created UI assets including logos, brochures and company profile designs.</li>
+                <li>Provided client-focused solutions based on functional and design requirements.</li>
+              </ul>
+            </div>
+
+            <div class="relative pl-8 border-l border-white/10" data-reveal data-reveal-delay="200">
+              <span
+                class="absolute -left-[7px] top-1 w-3.5 h-3.5 rounded-full bg-accent shadow-[0_0_12px_rgba(236,72,153,0.7)]"></span>
+              <p class="text-xs font-semibold text-accent/80 mb-1 tracking-wide">AUGUST 2018 – AUGUST 2019</p>
+              <h3 class="font-display text-lg font-bold mb-1">Junior Web Designer</h3>
+              <p class="text-sm text-white/55 mb-3">OceanQ — Coimbatore</p>
+              <ul class="space-y-2 text-sm text-white/65 leading-relaxed list-disc list-inside">
+                <li>Developed and maintained static business websites and web pages.</li>
+                <li>Created logos, brochures and company profile designs.</li>
+                <li>Implemented client requirements and provided timely website updates and solutions.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div data-reveal data-reveal-delay="150">
+            <h3 class="font-display text-lg font-bold mb-6 flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap text-secondary"></i> Education &amp; Certification
+            </h3>
+            <div class="space-y-4">
+              <div class="p-5 rounded-2xl bg-surface/60 border border-white/10">
+                <p class="font-semibold text-sm mb-1">MSc Information Technology</p>
+                <p class="text-xs text-white/55">Bishop Heber College, Trichy — 2018</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-surface/60 border border-white/10">
+                <p class="font-semibold text-sm mb-1">BSc Information Technology</p>
+                <p class="text-xs text-white/55">Srinivasan College of Arts and Science, Perambalur — 2016</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-surface/60 border border-white/10">
+                <p class="font-semibold text-sm mb-1">HSC</p>
+                <p class="text-xs text-white/55">S D Eaden Matriculation Higher Secondary School, Vadalur — 2013</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-surface/60 border border-white/10">
+                <p class="font-semibold text-sm mb-1">Microsoft Technical Associate (MTA)</p>
+                <p class="text-xs text-white/55">Certification</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="relative py-28 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10" data-reveal>
+          <p class="text-sm font-semibold tracking-[0.25em] text-primary/80 mb-3">PROJECTS</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold">Selected Work</h2>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-14" data-reveal>
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="shopify">Shopify</button>
+          <button class="filter-btn" data-filter="wordpress">WordPress</button>
+          <button class="filter-btn" data-filter="webapp">Web Application</button>
+          <button class="filter-btn" data-filter="logo">Logo Design</button>
+          <button class="filter-btn" data-filter="ux">UX Design</button>
+          <button class="filter-btn" data-filter="automation">AI Automation</button>
+        </div>
+
+        <div id="project-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Norand Software -->
+          <div class="tilt-card" data-category="webapp" data-reveal>
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-secondary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/website/norand.webp" alt="Norand Software homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-building text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://www.behance.net/gallery/106047875/Website-for-Norand-Software-company"
+                    target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Norand Software</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Company website design and development with a
+                  focus on clean, responsive UI.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">HTML</span>
+                  <span class="tech-tag">CSS</span>
+                  <span class="tech-tag">JavaScript</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PopupGo -->
+          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="50">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-secondary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/website/popupgo.png" alt="PopupGo homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-rocket text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://popupgo.com/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-secondary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">PopupGo</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">A conversion-focused landing page built for speed
+                  and clarity.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">HTML</span>
+                  <span class="tech-tag">CSS</span>
+                  <span class="tech-tag">Bootstrap</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TabG -->
+          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="100">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/website/tabg.jpg" alt="TabG homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-cart-shopping text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://www.behance.net/gallery/106054513/User-login-and-Register-form-design-for-Tabg"
+                    target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">TabG</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">E-commerce website with a custom user form screen
+                  and streamlined checkout flow.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">Angular</span>
+                  <span class="tech-tag">TypeScript</span>
+                  <span class="tech-tag">Bootstrap</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zenergycom A&D Link -->
+          <div class="tilt-card" data-category="wordpress" data-reveal>
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/a&d link.png" alt="Zenergycom A&D Link homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-brands fa-wordpress text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://zenergycom.com/adlink/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Zenergycom A&amp;D Link</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">WordPress landing page design built for a design
+                  &amp; architecture campaign.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">CSS</span>
+                  <span class="tech-tag">Elementor</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MDF Website -->
+          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="50">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-secondary/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/website/mdf.png" alt="MDF Website homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-layer-group text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="#"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-secondary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">MDF Website (Uniboard)</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Product website for Uniboard's MDF line, focused
+                  on responsive product showcases.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">HTML</span>
+                  <span class="tech-tag">CSS</span>
+                  <span class="tech-tag">JavaScript</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tall Pines -->
+          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="150">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-secondary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/website/tallpines.png" alt="Tall Pines homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-tree text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://tallpinesseptic.com/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Tall Pines</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Company website design and build with a clean,
+                  content-first layout.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">HTML</span>
+                  <span class="tech-tag">CSS</span>
+                  <span class="tech-tag">JavaScript</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Origin Website -->
+          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="200">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-secondary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/website/origin.png" alt="Origin Website homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-globe text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="#"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-secondary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Origin Website (Uniboard)</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Product website for Uniboard's Origin line with
+                  responsive product showcases.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">HTML</span>
+                  <span class="tech-tag">CSS</span>
+                  <span class="tech-tag">JavaScript</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NextSupply Contest 2025 -->
+          <div class="tilt-card" data-category="wordpress" data-reveal data-reveal-delay="250">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/nextsupply.png" alt="NextSupply Contest homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-clipboard-list text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://nextsupply.ca/2025tshirt/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">NextSupply Contest 2025</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">WordPress contest entry forms built for
+                  high-volume submissions.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">Forms</span>
+                  <span class="tech-tag">Mailchimp</span>
+                  <span class="tech-tag">Gravity Form</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NextSupply Contest 2026 -->
+          <div class="tilt-card" data-category="wordpress" data-reveal data-reveal-delay="250">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/nextsupply1.png" alt="NextSupply Contest homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-clipboard-list text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://nextsupply.ca/tshirt-contest-2026/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">NextSupply Contest 2026</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">WordPress contest entry forms built for
+                  high-volume submissions.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">Forms</span>
+                  <span class="tech-tag">Mailchimp</span>
+                  <span class="tech-tag">Gravity Form</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hettich Design Chapters 1 -->
+          <div class="tilt-card" data-category="wordpress" data-reveal>
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/hettich.png" alt="Hettich Design Chapters 1-2 homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-book-open text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://hettichdesign.com/chapter-1/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Hettich Design (Chapters 1)</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Two landing pages for Hettich's design chapters
+                  campaign, built on WordPress.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">Elementor</span>
+                  <span class="tech-tag">CSS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hettich Design Chapters 2-->
+          <div class="tilt-card" data-category="wordpress" data-reveal>
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/hettich1.png" alt="Hettich Design Chapters 1-2 homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-book-open text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://hettichdesign.com/chapter-2/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Hettich Design (Chapters 2)</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Two landing pages for Hettich's design chapters
+                  campaign, built on WordPress.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">Elementor</span>
+                  <span class="tech-tag">CSS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expo Design -->
+          <div class="tilt-card" data-category="wordpress" data-reveal data-reveal-delay="50">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-secondary/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/expodesign.png" alt="Expo Design homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-store text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://expodesign.ca/en/exhibitors/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-secondary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Expo Design</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Exhibitors page built on WordPress for an
+                  expo/trade-show event site.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">CSS</span>
+                  <span class="tech-tag">JavaScript</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Iris Art -->
+          <div class="tilt-card" data-category="shopify" data-reveal data-reveal-delay="100">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-secondary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/shopify/iris.png" alt="Iris Art homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-paintbrush text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://irisartlab.com/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Iris Art E-commerce website</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">the Iris Art
+                  Shopify store.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">Shopify</span>
+                  <span class="tech-tag">Branding</span>
+                  <span class="tech-tag">Photoshop</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KV -->
+          <div class="tilt-card" data-category="shopify" data-reveal data-reveal-delay="150">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-secondary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/shopify/kv.png" alt="KV homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-brush text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://knapeandvogt.com/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">KV</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Brand identity and key visual design for a Shopify
+                  storefront.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">Shopify</span>
+                  <span class="tech-tag">Klaviyo</span>
+                  <span class="tech-tag">Hulk Form Builder</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Antu Vlog Diaries -->
+          <div class="tilt-card" data-category="logo" data-reveal data-reveal-delay="200">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-secondary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/logo/Antuvlog.png" alt="Antu Vlog Diaries homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-brands fa-youtube text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://www.youtube.com/@AntuVlogDiaries" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-secondary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Antu Vlog Diaries</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">YouTube channel branding and logo design.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">Logo Design</span>
+                  <span class="tech-tag">Branding</span>
+                  <span class="tech-tag">Photoshop</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crazy 2k Bgm -->
+          <div class="tilt-card" data-category="logo" data-reveal data-reveal-delay="250">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/logo/Logo crazy bmg1.png" alt="Crazy 2k Bgm homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-brands fa-instagram text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://www.instagram.com/_.crazy._.2k._.bgm._" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Crazy 2k Bgm</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Logo design for an Instagram music page.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">Logo Design</span>
+                  <span class="tech-tag">Instagram</span>
+                  <span class="tech-tag">Photoshop</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crazy 2k Pics -->
+          <div class="tilt-card" data-category="logo" data-reveal>
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/logo/Logo crazy2.png" alt="Crazy 2k Pics homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-brands fa-instagram text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://www.instagram.com/_.crazy._.2k._.pics._" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Crazy 2k Pics</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Logo design for an Instagram picture page.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">Logo Design</span>
+                  <span class="tech-tag">Instagram</span>
+                  <span class="tech-tag">Photoshop</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HiQ Electronics -->
+          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="50">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-secondary/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/ux/4.webp" alt="HiQ Electronics homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-microchip text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://myquote.hiqelectronics.com/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-secondary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">HiQ Electronics</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">UX design portfolio piece for an electronics
+                  brand.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">UX Design</span>
+                  <span class="tech-tag">Photoshop</span>
+                  <span class="tech-tag">Case Study</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zogx Robotics UX Case Study -->
+          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="100">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-secondary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/ux/1.webp" alt="Zogx Robotics UX Case Study homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-robot text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://www.behance.net/gallery/83427277/Robotics-Case-Studies-document-for-Zogx"
+                    target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Zogx Robotics — UX Case Study</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">UX design case study spanning AI, mobile, IoT, and
+                  web app interfaces for a robotics brand.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">UX Design</span>
+                  <span class="tech-tag">Photoshop</span>
+                  <span class="tech-tag">Case Study</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zogx AI UX Case Study -->
+          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="100">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-secondary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/ux/2.jpg" alt="Zogx Robotics UX Case Study homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-robot text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://www.behance.net/gallery/83403817/Artificial-Intelligence-Case-Studies-document-for-Zogx"
+                    target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Zogx AI — UX Case Study</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">UX design case study spanning AI, mobile, IoT, and
+                  web app interfaces for a robotics brand.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">UX Design</span>
+                  <span class="tech-tag">Photoshop</span>
+                  <span class="tech-tag">Case Study</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zogx Mobile UX screen -->
+          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="100">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-secondary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/ux/3.webp" alt="Zogx Robotics UX Case Study homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-robot text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://www.behance.net/gallery/83458597/Mobile-Application-Screen-for-Zogx-Clients"
+                    target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Zogx Mobile — UX Mobile app screens</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">UX design case study spanning AI, mobile, IoT, and
+                  web app interfaces for a robotics brand.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">UX Design</span>
+                  <span class="tech-tag">Photoshop</span>
+                  <span class="tech-tag">Case Study</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zogx IOT UX Case Study -->
+          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="100">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-secondary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/ux/5.webp" alt="Zogx Robotics UX Case Study homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-robot text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://www.behance.net/gallery/83427041/Internet-of-Things-(IOT)-Case-Studies-document-for-Zogx"
+                    target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Zogx IOT — UX Case Study</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">UX design case study spanning AI, mobile, IoT, and
+                  web app interfaces for a robotics brand.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">UX Design</span>
+                  <span class="tech-tag">Photoshop</span>
+                  <span class="tech-tag">Case Study</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zogx WebApp UX Case Study -->
+          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="100">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-secondary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/ux/6.webp" alt="Zogx Robotics UX Case Study homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-robot text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://www.behance.net/gallery/83427499/Web-Application-Case-Studies-document-for-Zogx"
+                    target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Zogx WebApp — UX Case Study</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">UX design case study spanning AI, mobile, IoT, and
+                  web app interfaces for a robotics brand.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">UX Design</span>
+                  <span class="tech-tag">Photoshop</span>
+                  <span class="tech-tag">Case Study</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- Reddit to Slack Automation -->
+          <div class="tilt-card" data-category="automation" data-reveal data-reveal-delay="100">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-secondary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/automation/reddit-slack-automation.png"
+                  alt="Reddit to Slack Automation homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-brands fa-reddit-alien text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="#"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-secondary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Reddit → Slack Content Feed</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">n8n workflow that scheduled-polls Reddit RSS for
+                  new
+                  posts and automatically pushes them as formatted messages into a Slack channel, keeping the team
+                  updated in real time.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">n8n</span>
+                  <span class="tech-tag">Reddit RSS</span>
+                  <span class="tech-tag">Slack</span>
+                  <span class="tech-tag">APIs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slack Button to OpenAI Response Automation -->
+          <div class="tilt-card" data-category="automation" data-reveal data-reveal-delay="150">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/automation/slack-openai-automation.png"
+                  alt="Slack Button to OpenAI Response Automation homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-brands fa-slack text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="#"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Slack AI Response Generator</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">n8n workflow triggered by a "Get Response" button
+                  click on a Slack message — sends the message content to OpenAI for response generation, then posts the
+                  generated reply back into the same Slack channel.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">n8n</span>
+                  <span class="tech-tag">Slack</span>
+                  <span class="tech-tag">OpenAI</span>
+                  <span class="tech-tag">APIs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p id="no-results" class="hidden text-center text-white/55 mt-12">No projects in this category yet.</p>
+
+        <div class="text-center mt-14" data-reveal>
+          <a href="#contact"
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/15 hover:border-white/40 hover:bg-white/5 font-semibold text-sm transition-all duration-300">
+            Like what you see? Let's talk <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="relative py-28 px-6 bg-surface/30">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16" data-reveal>
+          <p class="text-sm font-semibold tracking-[0.25em] text-primary/80 mb-3">CONTACT</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Let's Build Something Great</h2>
+          <p class="text-white/70 max-w-xl mx-auto">Have a project in mind or just want to say hi? My inbox is always
+            open.</p>
+        </div>
+
+        <div class="grid md:grid-cols-5 gap-10">
+          <div class="md:col-span-2 space-y-5" data-reveal>
+            <a href="mailto:arunmichealraj78@gmail.com" class="contact-item">
+              <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
+              <span><span class="block text-xs text-white/60">Email</span>arunmichealraj78@gmail.com</span>
+            </a>
+            <a href="https://wa.me/8667643802" target="_blank" rel="noopener" class="contact-item">
+              <span class="contact-icon"><i class="fa-brands fa-whatsapp"></i></span>
+              <span><span class="block text-xs text-white/60">Phone / WhatsApp</span>+91 86676 43802</span>
+            </a>
+            <a href="#" class="contact-item">
+              <span class="contact-icon"><i class="fa-solid fa-location-dot"></i></span>
+              <span><span class="block text-xs text-white/60">Location</span>Cuddalore, Tamil Nadu, India</span>
+            </a>
+            <a href="https://in.linkedin.com/in/arunkumar-michaelraj" target="_blank" rel="noopener"
+              class="contact-item">
+              <span class="contact-icon"><i class="fa-brands fa-linkedin"></i></span>
+              <span><span
+                  class="block text-xs text-white/60">LinkedIn</span>in.linkedin.com/in/arunkumar-michaelraj</span>
+            </a>
+            <a href="https://github.com/ArunMichealraj" target="_blank" rel="noopener" class="contact-item">
+              <span class="contact-icon"><i class="fa-brands fa-github"></i></span>
+              <span><span class="block text-xs text-white/60">GitHub</span>github.com/ArunMichealraj</span>
+            </a>
+          </div>
+
+          <form id="contact-form" class="md:col-span-3 space-y-5" data-reveal data-reveal-delay="150">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <input type="text" required placeholder="Your Name" class="form-input" />
+              <input type="email" required placeholder="Your Email" class="form-input" />
+            </div>
+            <input type="text" required placeholder="Subject" class="form-input" />
+            <textarea required rows="5" placeholder="Your Message" class="form-input resize-none"></textarea>
+            <button type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-primary to-secondary font-semibold text-sm hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all duration-300">
+              Send Message <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+            <p id="form-status" class="text-sm text-secondary hidden">Thanks! This is a placeholder form — connect it to
+              a backend or a service like Formspree.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="relative py-8 px-6 border-t border-white/5">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/55">
+        <p>&copy; <span id="year"></span> Arun Kumar Michaelraj. All rights reserved.</p>
+        <!-- <p>Built with HTML, Tailwind CSS &amp; Three.js</p> -->
+      </div>
+    </footer>
+  </main>
+
+  <!-- Back to top -->
+  <button id="back-to-top"
+    class="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full bg-primary/90 backdrop-blur border border-white/10 flex items-center justify-center opacity-0 pointer-events-none translate-y-4 transition-all duration-300 hover:bg-primary">
+    <i class="fa-solid fa-arrow-up text-sm"></i>
+  </button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/three-bg.js"></script>
+  <script src="js/main.js"></script>
 </body>
+
 </html>
