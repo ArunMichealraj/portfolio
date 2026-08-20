@@ -8,19 +8,27 @@
   <meta name="description" content="Portfolio of Arun Kumar Michaelraj — Software Developer & UI/UX Designer" />
   <link rel="icon" type="image/png" href="assets/img/AM_logo_meta.png" />
 
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2C8QGH30V8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-2C8QGH30V8');
+  </script>
+
   <!-- Open Graph / Link preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://arunmichaelraj.netlify.app/" />
   <meta property="og:title" content="Arun Kumar Michaelraj | Portfolio" />
-  <meta property="og:description"
-    content="Portfolio of Arun Kumar Michaelraj — Software Developer & UI/UX Designer" />
+  <meta property="og:description" content="Portfolio of Arun Kumar Michaelraj — Software Developer & UI/UX Designer" />
   <meta property="og:image" content="https://arunmichaelraj.netlify.app/assets/img/my-profile-img.jpg" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Arun Kumar Michaelraj | Portfolio" />
-  <meta name="twitter:description"
-    content="Portfolio of Arun Kumar Michaelraj — Software Developer & UI/UX Designer" />
+  <meta name="twitter:description" content="Portfolio of Arun Kumar Michaelraj — Software Developer & UI/UX Designer" />
   <meta name="twitter:image" content="https://arunmichaelraj.netlify.app/assets/img/my-profile-img.jpg" />
 
   <!-- Fonts -->
@@ -552,7 +560,8 @@
           <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-border-all"></i>All</button>
           <button class="filter-btn" data-filter="shopify"><i class="fa-brands fa-shopify"></i>Shopify</button>
           <button class="filter-btn" data-filter="wordpress"><i class="fa-brands fa-wordpress"></i>WordPress</button>
-          <button class="filter-btn" data-filter="webapp"><i class="fa-solid fa-laptop-code"></i>Web Application</button>
+          <button class="filter-btn" data-filter="webapp"><i class="fa-solid fa-laptop-code"></i>Web
+            Application</button>
           <button class="filter-btn" data-filter="logo"><i class="fa-solid fa-paintbrush"></i>Logo Design</button>
           <button class="filter-btn" data-filter="ux"><i class="fa-solid fa-pen-ruler"></i>UX Design</button>
           <button class="filter-btn" data-filter="automation"><i class="fa-solid fa-robot"></i>AI Automation</button>
@@ -1065,7 +1074,7 @@
                 <div class="flex flex-wrap gap-2">
                   <span class="tech-tag">Logo Design</span>
                   <span class="tech-tag">YouTube</span>
-                    <span class="tech-tag">Photoshop</span>
+                  <span class="tech-tag">Photoshop</span>
                 </div>
               </div>
             </div>
@@ -1419,7 +1428,8 @@
               <input type="email" name="email" required placeholder="Your Email" class="form-input" />
             </div>
             <input type="text" name="subject" required placeholder="Subject" class="form-input" />
-            <textarea name="message" required rows="5" placeholder="Your Message" class="form-input resize-none"></textarea>
+            <textarea name="message" required rows="5" placeholder="Your Message"
+              class="form-input resize-none"></textarea>
             <button type="submit" id="contact-submit"
               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-primary to-secondary font-semibold text-sm hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed">
               <span id="contact-submit-label">Send Message</span> <i class="fa-solid fa-paper-plane text-xs"></i>
