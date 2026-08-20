@@ -150,6 +150,43 @@ body {
   color: rgba(255, 255, 255, 0.6);
   transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
+.filter-btn i {
+  margin-right: 0.45rem;
+  font-size: 0.85rem;
+  color: inherit;
+}
+
+.filter-btn[data-filter="shopify"] {
+  color: #95bf47;
+  border-color: rgba(149, 191, 71, 0.35);
+  background: rgba(149, 191, 71, 0.08);
+}
+.filter-btn[data-filter="wordpress"] {
+  color: #4c9ec4;
+  border-color: rgba(76, 158, 196, 0.35);
+  background: rgba(76, 158, 196, 0.08);
+}
+.filter-btn[data-filter="webapp"] {
+  color: #8b5cf6;
+  border-color: rgba(139, 92, 246, 0.35);
+  background: rgba(139, 92, 246, 0.08);
+}
+.filter-btn[data-filter="logo"] {
+  color: #f472b6;
+  border-color: rgba(244, 114, 182, 0.35);
+  background: rgba(244, 114, 182, 0.08);
+}
+.filter-btn[data-filter="ux"] {
+  color: #a78bfa;
+  border-color: rgba(167, 139, 250, 0.35);
+  background: rgba(167, 139, 250, 0.08);
+}
+.filter-btn[data-filter="automation"] {
+  color: #10a37f;
+  border-color: rgba(16, 163, 127, 0.35);
+  background: rgba(16, 163, 127, 0.08);
+}
+
 .filter-btn:hover {
   color: #fff;
   border-color: rgba(139, 92, 246, 0.5);
@@ -176,13 +213,25 @@ body {
 }
 
 .tech-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-size: 0.7rem;
+  line-height: 1;
   font-weight: 500;
-  padding: 0.3rem 0.7rem;
+  padding: 0.4rem 0.75rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+}
+.tech-tag i {
+  font-size: 0.8rem;
+  width: 0.9rem;
+  flex-shrink: 0;
+  text-align: center;
+  color: inherit;
 }
 
 /* Contact */

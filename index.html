@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arun Kumar Michaelraj | Portfolio</title>
   <meta name="description" content="Portfolio of Arun Kumar Michaelraj — Software Developer & UI/UX Designer" />
+  <link rel="icon" type="image/png" href="assets/img/AM_logo_meta.png" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,13 +46,13 @@
           },
           keyframes: {
             float: {
-              "0%, 100%": {transform: "translateY(0px)"},
-              "50%": {transform: "translateY(-18px)"},
+              "0%, 100%": { transform: "translateY(0px)" },
+              "50%": { transform: "translateY(-18px)" },
             },
             blob: {
-              "0%, 100%": {transform: "translate(0px, 0px) scale(1)"},
-              "33%": {transform: "translate(30px, -40px) scale(1.1)"},
-              "66%": {transform: "translate(-20px, 20px) scale(0.9)"},
+              "0%, 100%": { transform: "translate(0px, 0px) scale(1)" },
+              "33%": { transform: "translate(30px, -40px) scale(1.1)" },
+              "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
             },
           },
         },
@@ -83,9 +84,11 @@
   <!-- Navbar -->
   <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
     <nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-5">
-      <a href="#home" class="font-display text-xl font-bold tracking-tight">
-        <span class="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">AM</span><span
-          class="text-white">.</span>
+      <a href="#home" class="group flex items-center" aria-label="Arun Kumar Michaelraj — Home">
+        <span
+          class="w-10 h-10 rounded-xl bg-primary/80 p-1.5 flex items-center justify-center overflow-hidden shadow-[0_0_18px_rgba(139,92,246,0.3)] group-hover:shadow-[0_0_26px_rgba(139,92,246,0.55)] transition-shadow duration-300">
+          <img src="assets/img/AM_logo.png" alt="AM Logo" class="w-full h-full object-contain" />
+        </span>
       </a>
 
       <ul class="hidden md:flex items-center gap-10 text-sm font-medium text-white/70">
@@ -274,7 +277,7 @@
                 <p class="text-xs text-white/65 mt-1">Years Exp.</p>
               </div>
               <div class="text-center p-4 rounded-2xl bg-surface/60 border border-white/10">
-                <p class="font-display text-2xl sm:text-3xl font-bold text-secondary counter" data-target="19">0</p>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-secondary counter" data-target="28">0</p>
                 <p class="text-xs text-white/65 mt-1">Projects</p>
               </div>
               <div class="text-center p-4 rounded-2xl bg-surface/60 border border-white/10">
@@ -531,18 +534,332 @@
         </div>
 
         <div class="flex flex-wrap justify-center gap-3 mb-14" data-reveal>
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="shopify">Shopify</button>
-          <button class="filter-btn" data-filter="wordpress">WordPress</button>
-          <button class="filter-btn" data-filter="webapp">Web Application</button>
-          <button class="filter-btn" data-filter="logo">Logo Design</button>
-          <button class="filter-btn" data-filter="ux">UX Design</button>
-          <button class="filter-btn" data-filter="automation">AI Automation</button>
+          <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-border-all"></i>All</button>
+          <button class="filter-btn" data-filter="shopify"><i class="fa-brands fa-shopify"></i>Shopify</button>
+          <button class="filter-btn" data-filter="wordpress"><i class="fa-brands fa-wordpress"></i>WordPress</button>
+          <button class="filter-btn" data-filter="webapp"><i class="fa-solid fa-laptop-code"></i>Web Application</button>
+          <button class="filter-btn" data-filter="logo"><i class="fa-solid fa-paintbrush"></i>Logo Design</button>
+          <button class="filter-btn" data-filter="ux"><i class="fa-solid fa-pen-ruler"></i>UX Design</button>
+          <button class="filter-btn" data-filter="automation"><i class="fa-solid fa-robot"></i>AI Automation</button>
         </div>
 
         <div id="project-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Iris Art -->
+          <div class="tilt-card" data-category="shopify" data-reveal>
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-secondary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/shopify/iris.png" alt="Iris Art homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-paintbrush text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://irisartlab.com/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Iris Art E-commerce Website</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Custom Shopify storefront build for the Iris Art
+                  brand, with Google Analytics tracking and Gokwik payment gateway integration.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">Shopify</span>
+                  <span class="tech-tag">Google Analytics</span>
+                  <span class="tech-tag">Gokwik Payment Gateway</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- KV -->
+          <div class="tilt-card" data-category="shopify" data-reveal data-reveal-delay="50">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-secondary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/shopify/kv.png" alt="KV homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-brush text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://knapeandvogt.com/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">KV</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Brand identity and key visual design for a Shopify
+                  storefront.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">Shopify</span>
+                  <span class="tech-tag">Klaviyo</span>
+                  <span class="tech-tag">Hulk Form Builder</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Workrite Ergonomics -->
+          <div class="tilt-card" data-category="wordpress" data-reveal data-reveal-delay="100">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/workrite.png" alt="Workrite Ergonomics" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-brands fa-wordpress text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://workriteergo.com/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Workrite Ergonomics</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Corporate website and product experience pages for
+                  Workrite Ergonomics, built on WordPress with Avada Builder.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">Avada Builder</span>
+                  <span class="tech-tag">CSS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Zenergy Digital -->
+          <div class="tilt-card" data-category="wordpress" data-reveal>
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/zenergydigital.png" alt="Zenergy Digital" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-brands fa-wordpress text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://zenergydigital.com/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Zenergy Digital</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">WordPress website development for Zenergy Digital,
+                  with Brevo and WPBakery integrations.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">Brevo</span>
+                  <span class="tech-tag">wpBakery</span>
+                  <span class="tech-tag">CSS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Zenergycom A&D Link -->
+          <div class="tilt-card" data-category="wordpress" data-reveal data-reveal-delay="50">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/a&d link.png" alt="Zenergycom A&D Link homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-brands fa-wordpress text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://zenergycom.com/adlink/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Zenergycom A&amp;D Link</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">WordPress landing page design built for a design
+                  &amp; architecture campaign.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">Elementor</span>
+                  <span class="tech-tag">CSS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Zenergy Website Revamp -->
+          <div class="tilt-card" data-category="wordpress" data-reveal data-reveal-delay="100">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/zenergy.png" alt="Zenergy Website Revamp homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-clipboard-list text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://zenergycom.com/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Zenergy Website Revamp</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Revamped the Zenergy website with a modern visual
+                  design, updated brand colors, refreshed content, and improved overall UI consistency. Implemented
+                  Brevo integration for contact/newsletter functionality across both English (EN) and French (FR)
+                  versions of the website.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">Brevo</span>
+                  <span class="tech-tag">Elementor</span>
+                  <span class="tech-tag">Responsive UI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- NextSupply Contest 2025 -->
+          <div class="tilt-card" data-category="wordpress" data-reveal>
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/nextsupply.png" alt="NextSupply Contest homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-clipboard-list text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://nextsupply.ca/2025tshirt/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">NextSupply Contest 2025</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">WordPress contest entry page for NextSupply's 2025
+                  t-shirt giveaway, built for high-volume form submissions.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">Forms</span>
+                  <span class="tech-tag">Mailchimp</span>
+                  <span class="tech-tag">Gravity Form</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- NextSupply Contest 2026 -->
+          <div class="tilt-card" data-category="wordpress" data-reveal data-reveal-delay="50">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-accent/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/nextsupply1.png" alt="NextSupply Contest homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-clipboard-list text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://nextsupply.ca/tshirt-contest-2026/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">NextSupply Contest 2026</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">WordPress contest entry page for NextSupply's 2026
+                  t-shirt giveaway, built for high-volume form submissions.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">Forms</span>
+                  <span class="tech-tag">Mailchimp</span>
+                  <span class="tech-tag">Gravity Form</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Hettich Design Chapters 1 -->
+          <div class="tilt-card" data-category="wordpress" data-reveal data-reveal-delay="100">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/hettich.png" alt="Hettich Design Chapters 1-2 homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-book-open text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://hettichdesign.com/chapter-1/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Hettich Design — Chapter 1</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Landing page for Chapter 1 of Hettich's design
+                  chapters campaign, built on WordPress.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">Elementor</span>
+                  <span class="tech-tag">CSS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Hettich Design Chapters 2-->
+          <div class="tilt-card" data-category="wordpress" data-reveal>
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/hettich1.png" alt="Hettich Design Chapters 1-2 homepage screenshot"
+                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-book-open text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://hettichdesign.com/chapter-2/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Hettich Design — Chapter 2</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Landing page for Chapter 2 of Hettich's design
+                  chapters campaign, built on WordPress.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">Elementor</span>
+                  <span class="tech-tag">CSS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Expo Design -->
+          <div class="tilt-card" data-category="wordpress" data-reveal data-reveal-delay="50">
+            <div
+              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
+              <div
+                class="h-48 bg-gradient-to-br from-secondary/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
+                <img src="assets/projects/wordpress/expodesign.png" alt="Expo Design homepage screenshot" loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+                <i class="fa-solid fa-store text-5xl text-white/20"></i>
+                <div
+                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                  <a href="https://expodesign.ca/en/exhibitors/" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-secondary/30"><i
+                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold mb-2">Expo Design</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Exhibitors page built on WordPress for an
+                  expo/trade-show event site.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">WordPress</span>
+                  <span class="tech-tag">Elementor</span>
+                  <span class="tech-tag">CSS</span>
+                </div>
+              </div>
+            </div>
+          </div>
           <!-- Norand Software -->
-          <div class="tilt-card" data-category="webapp" data-reveal>
+          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="100">
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
               <div
@@ -570,9 +887,8 @@
               </div>
             </div>
           </div>
-
           <!-- PopupGo -->
-          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="50">
+          <div class="tilt-card" data-category="webapp" data-reveal>
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
               <div
@@ -599,9 +915,8 @@
               </div>
             </div>
           </div>
-
           <!-- TabG -->
-          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="100">
+          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="50">
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
               <div
@@ -629,38 +944,8 @@
               </div>
             </div>
           </div>
-
-          <!-- Zenergycom A&D Link -->
-          <div class="tilt-card" data-category="wordpress" data-reveal>
-            <div
-              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
-              <div
-                class="h-48 bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
-                <img src="assets/projects/wordpress/a&d link.png" alt="Zenergycom A&D Link homepage screenshot"
-                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
-                <i class="fa-brands fa-wordpress text-5xl text-white/20"></i>
-                <div
-                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
-                  <a href="https://zenergycom.com/adlink/" target="_blank"
-                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
-                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="font-display text-lg font-bold mb-2">Zenergycom A&amp;D Link</h3>
-                <p class="text-white/70 text-sm leading-relaxed mb-4">WordPress landing page design built for a design
-                  &amp; architecture campaign.</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="tech-tag">WordPress</span>
-                  <span class="tech-tag">CSS</span>
-                  <span class="tech-tag">Elementor</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <!-- MDF Website -->
-          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="50">
+          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="100">
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
               <div
@@ -687,9 +972,8 @@
               </div>
             </div>
           </div>
-
           <!-- Tall Pines -->
-          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="150">
+          <div class="tilt-card" data-category="webapp" data-reveal>
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
               <div
@@ -716,9 +1000,8 @@
               </div>
             </div>
           </div>
-
           <!-- Origin Website -->
-          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="200">
+          <div class="tilt-card" data-category="webapp" data-reveal data-reveal-delay="50">
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
               <div
@@ -745,214 +1028,8 @@
               </div>
             </div>
           </div>
-
-          <!-- NextSupply Contest 2025 -->
-          <div class="tilt-card" data-category="wordpress" data-reveal data-reveal-delay="250">
-            <div
-              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
-              <div
-                class="h-48 bg-gradient-to-br from-accent/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
-                <img src="assets/projects/wordpress/nextsupply.png" alt="NextSupply Contest homepage screenshot"
-                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
-                <i class="fa-solid fa-clipboard-list text-5xl text-white/20"></i>
-                <div
-                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
-                  <a href="https://nextsupply.ca/2025tshirt/" target="_blank"
-                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
-                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="font-display text-lg font-bold mb-2">NextSupply Contest 2025</h3>
-                <p class="text-white/70 text-sm leading-relaxed mb-4">WordPress contest entry forms built for
-                  high-volume submissions.</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="tech-tag">WordPress</span>
-                  <span class="tech-tag">Forms</span>
-                  <span class="tech-tag">Mailchimp</span>
-                  <span class="tech-tag">Gravity Form</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- NextSupply Contest 2026 -->
-          <div class="tilt-card" data-category="wordpress" data-reveal data-reveal-delay="250">
-            <div
-              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
-              <div
-                class="h-48 bg-gradient-to-br from-accent/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
-                <img src="assets/projects/wordpress/nextsupply1.png" alt="NextSupply Contest homepage screenshot"
-                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
-                <i class="fa-solid fa-clipboard-list text-5xl text-white/20"></i>
-                <div
-                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
-                  <a href="https://nextsupply.ca/tshirt-contest-2026/" target="_blank"
-                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
-                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="font-display text-lg font-bold mb-2">NextSupply Contest 2026</h3>
-                <p class="text-white/70 text-sm leading-relaxed mb-4">WordPress contest entry forms built for
-                  high-volume submissions.</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="tech-tag">WordPress</span>
-                  <span class="tech-tag">Forms</span>
-                  <span class="tech-tag">Mailchimp</span>
-                  <span class="tech-tag">Gravity Form</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Hettich Design Chapters 1 -->
-          <div class="tilt-card" data-category="wordpress" data-reveal>
-            <div
-              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
-              <div
-                class="h-48 bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
-                <img src="assets/projects/wordpress/hettich.png" alt="Hettich Design Chapters 1-2 homepage screenshot"
-                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
-                <i class="fa-solid fa-book-open text-5xl text-white/20"></i>
-                <div
-                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
-                  <a href="https://hettichdesign.com/chapter-1/" target="_blank"
-                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
-                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="font-display text-lg font-bold mb-2">Hettich Design (Chapters 1)</h3>
-                <p class="text-white/70 text-sm leading-relaxed mb-4">Two landing pages for Hettich's design chapters
-                  campaign, built on WordPress.</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="tech-tag">WordPress</span>
-                  <span class="tech-tag">Elementor</span>
-                  <span class="tech-tag">CSS</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Hettich Design Chapters 2-->
-          <div class="tilt-card" data-category="wordpress" data-reveal>
-            <div
-              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
-              <div
-                class="h-48 bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center relative overflow-hidden">
-                <img src="assets/projects/wordpress/hettich1.png" alt="Hettich Design Chapters 1-2 homepage screenshot"
-                  loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
-                <i class="fa-solid fa-book-open text-5xl text-white/20"></i>
-                <div
-                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
-                  <a href="https://hettichdesign.com/chapter-2/" target="_blank"
-                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
-                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="font-display text-lg font-bold mb-2">Hettich Design (Chapters 2)</h3>
-                <p class="text-white/70 text-sm leading-relaxed mb-4">Two landing pages for Hettich's design chapters
-                  campaign, built on WordPress.</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="tech-tag">WordPress</span>
-                  <span class="tech-tag">Elementor</span>
-                  <span class="tech-tag">CSS</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Expo Design -->
-          <div class="tilt-card" data-category="wordpress" data-reveal data-reveal-delay="50">
-            <div
-              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
-              <div
-                class="h-48 bg-gradient-to-br from-secondary/30 to-primary/20 flex items-center justify-center relative overflow-hidden">
-                <img src="assets/projects/wordpress/expodesign.png" alt="Expo Design homepage screenshot" loading="lazy"
-                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
-                <i class="fa-solid fa-store text-5xl text-white/20"></i>
-                <div
-                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
-                  <a href="https://expodesign.ca/en/exhibitors/" target="_blank"
-                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-secondary/30"><i
-                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="font-display text-lg font-bold mb-2">Expo Design</h3>
-                <p class="text-white/70 text-sm leading-relaxed mb-4">Exhibitors page built on WordPress for an
-                  expo/trade-show event site.</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="tech-tag">WordPress</span>
-                  <span class="tech-tag">CSS</span>
-                  <span class="tech-tag">JavaScript</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Iris Art -->
-          <div class="tilt-card" data-category="shopify" data-reveal data-reveal-delay="100">
-            <div
-              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
-              <div
-                class="h-48 bg-gradient-to-br from-accent/30 to-secondary/20 flex items-center justify-center relative overflow-hidden">
-                <img src="assets/projects/shopify/iris.png" alt="Iris Art homepage screenshot" loading="lazy"
-                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
-                <i class="fa-solid fa-paintbrush text-5xl text-white/20"></i>
-                <div
-                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
-                  <a href="https://irisartlab.com/" target="_blank"
-                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-accent/30"><i
-                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="font-display text-lg font-bold mb-2">Iris Art E-commerce website</h3>
-                <p class="text-white/70 text-sm leading-relaxed mb-4">the Iris Art
-                  Shopify store.</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="tech-tag">Shopify</span>
-                  <span class="tech-tag">Branding</span>
-                  <span class="tech-tag">Photoshop</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- KV -->
-          <div class="tilt-card" data-category="shopify" data-reveal data-reveal-delay="150">
-            <div
-              class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
-              <div
-                class="h-48 bg-gradient-to-br from-primary/30 to-secondary/20 flex items-center justify-center relative overflow-hidden">
-                <img src="assets/projects/shopify/kv.png" alt="KV homepage screenshot" loading="lazy"
-                  class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
-                <i class="fa-solid fa-brush text-5xl text-white/20"></i>
-                <div
-                  class="absolute inset-0 bg-bg/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
-                  <a href="https://knapeandvogt.com/" target="_blank"
-                    class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary/30"><i
-                      class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="font-display text-lg font-bold mb-2">KV</h3>
-                <p class="text-white/70 text-sm leading-relaxed mb-4">Brand identity and key visual design for a Shopify
-                  storefront.</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="tech-tag">Shopify</span>
-                  <span class="tech-tag">Klaviyo</span>
-                  <span class="tech-tag">Hulk Form Builder</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <!-- Antu Vlog Diaries -->
-          <div class="tilt-card" data-category="logo" data-reveal data-reveal-delay="200">
+          <div class="tilt-card" data-category="logo" data-reveal data-reveal-delay="100">
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
               <div
@@ -972,15 +1049,14 @@
                 <p class="text-white/70 text-sm leading-relaxed mb-4">YouTube channel branding and logo design.</p>
                 <div class="flex flex-wrap gap-2">
                   <span class="tech-tag">Logo Design</span>
-                  <span class="tech-tag">Branding</span>
-                  <span class="tech-tag">Photoshop</span>
+                  <span class="tech-tag">YouTube</span>
+                    <span class="tech-tag">Photoshop</span>
                 </div>
               </div>
             </div>
           </div>
-
           <!-- Crazy 2k Bgm -->
-          <div class="tilt-card" data-category="logo" data-reveal data-reveal-delay="250">
+          <div class="tilt-card" data-category="logo" data-reveal>
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
               <div
@@ -1006,9 +1082,8 @@
               </div>
             </div>
           </div>
-
           <!-- Crazy 2k Pics -->
-          <div class="tilt-card" data-category="logo" data-reveal>
+          <div class="tilt-card" data-category="logo" data-reveal data-reveal-delay="50">
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
               <div
@@ -1034,9 +1109,8 @@
               </div>
             </div>
           </div>
-
           <!-- HiQ Electronics -->
-          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="50">
+          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="100">
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-secondary/40 transition-colors duration-300">
               <div
@@ -1063,9 +1137,8 @@
               </div>
             </div>
           </div>
-
           <!-- Zogx Robotics UX Case Study -->
-          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="100">
+          <div class="tilt-card" data-category="ux" data-reveal>
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
               <div
@@ -1083,8 +1156,8 @@
               </div>
               <div class="p-6">
                 <h3 class="font-display text-lg font-bold mb-2">Zogx Robotics — UX Case Study</h3>
-                <p class="text-white/70 text-sm leading-relaxed mb-4">UX design case study spanning AI, mobile, IoT, and
-                  web app interfaces for a robotics brand.</p>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">UX case study covering robotics product
+                  interfaces — device dashboards, control flows, and monitoring screens for a robotics brand.</p>
                 <div class="flex flex-wrap gap-2">
                   <span class="tech-tag">UX Design</span>
                   <span class="tech-tag">Photoshop</span>
@@ -1093,9 +1166,8 @@
               </div>
             </div>
           </div>
-
           <!-- Zogx AI UX Case Study -->
-          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="100">
+          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="50">
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
               <div
@@ -1113,8 +1185,8 @@
               </div>
               <div class="p-6">
                 <h3 class="font-display text-lg font-bold mb-2">Zogx AI — UX Case Study</h3>
-                <p class="text-white/70 text-sm leading-relaxed mb-4">UX design case study spanning AI, mobile, IoT, and
-                  web app interfaces for a robotics brand.</p>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">UX case study exploring AI-driven product
+                  interfaces, covering user flows for intelligent automation features.</p>
                 <div class="flex flex-wrap gap-2">
                   <span class="tech-tag">UX Design</span>
                   <span class="tech-tag">Photoshop</span>
@@ -1123,7 +1195,6 @@
               </div>
             </div>
           </div>
-
           <!-- Zogx Mobile UX screen -->
           <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="100">
             <div
@@ -1142,9 +1213,9 @@
                 </div>
               </div>
               <div class="p-6">
-                <h3 class="font-display text-lg font-bold mb-2">Zogx Mobile — UX Mobile app screens</h3>
-                <p class="text-white/70 text-sm leading-relaxed mb-4">UX design case study spanning AI, mobile, IoT, and
-                  web app interfaces for a robotics brand.</p>
+                <h3 class="font-display text-lg font-bold mb-2">Zogx Mobile — UX Mobile App Screens</h3>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">Mobile app UX screens designed for Zogx clients,
+                  covering key user flows and interface states.</p>
                 <div class="flex flex-wrap gap-2">
                   <span class="tech-tag">UX Design</span>
                   <span class="tech-tag">Photoshop</span>
@@ -1153,9 +1224,8 @@
               </div>
             </div>
           </div>
-
           <!-- Zogx IOT UX Case Study -->
-          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="100">
+          <div class="tilt-card" data-category="ux" data-reveal>
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
               <div
@@ -1173,8 +1243,8 @@
               </div>
               <div class="p-6">
                 <h3 class="font-display text-lg font-bold mb-2">Zogx IOT — UX Case Study</h3>
-                <p class="text-white/70 text-sm leading-relaxed mb-4">UX design case study spanning AI, mobile, IoT, and
-                  web app interfaces for a robotics brand.</p>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">UX case study for IoT device interfaces, covering
+                  connected-device dashboards and control experiences.</p>
                 <div class="flex flex-wrap gap-2">
                   <span class="tech-tag">UX Design</span>
                   <span class="tech-tag">Photoshop</span>
@@ -1183,9 +1253,8 @@
               </div>
             </div>
           </div>
-
           <!-- Zogx WebApp UX Case Study -->
-          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="100">
+          <div class="tilt-card" data-category="ux" data-reveal data-reveal-delay="50">
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-accent/40 transition-colors duration-300">
               <div
@@ -1203,8 +1272,8 @@
               </div>
               <div class="p-6">
                 <h3 class="font-display text-lg font-bold mb-2">Zogx WebApp — UX Case Study</h3>
-                <p class="text-white/70 text-sm leading-relaxed mb-4">UX design case study spanning AI, mobile, IoT, and
-                  web app interfaces for a robotics brand.</p>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">UX case study for a Zogx web application, covering
+                  core user flows and interface screens.</p>
                 <div class="flex flex-wrap gap-2">
                   <span class="tech-tag">UX Design</span>
                   <span class="tech-tag">Photoshop</span>
@@ -1213,8 +1282,6 @@
               </div>
             </div>
           </div>
-
-
           <!-- Reddit to Slack Automation -->
           <div class="tilt-card" data-category="automation" data-reveal data-reveal-delay="100">
             <div
@@ -1247,9 +1314,8 @@
               </div>
             </div>
           </div>
-
           <!-- Slack Button to OpenAI Response Automation -->
-          <div class="tilt-card" data-category="automation" data-reveal data-reveal-delay="150">
+          <div class="tilt-card" data-category="automation" data-reveal>
             <div
               class="tilt-card-inner group rounded-2xl bg-surface border border-white/10 overflow-hidden hover:border-primary/40 transition-colors duration-300">
               <div
@@ -1329,18 +1395,21 @@
           </div>
 
           <form id="contact-form" class="md:col-span-3 space-y-5" data-reveal data-reveal-delay="150">
+            <input type="hidden" name="access_key" value="cf1b97ba-1b6a-41c9-bdb1-8274237b6b22" />
+            <input type="hidden" name="from_name" value="Portfolio Contact Form" />
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1"
+              autocomplete="off" />
             <div class="grid sm:grid-cols-2 gap-5">
-              <input type="text" required placeholder="Your Name" class="form-input" />
-              <input type="email" required placeholder="Your Email" class="form-input" />
+              <input type="text" name="name" required placeholder="Your Name" class="form-input" />
+              <input type="email" name="email" required placeholder="Your Email" class="form-input" />
             </div>
-            <input type="text" required placeholder="Subject" class="form-input" />
-            <textarea required rows="5" placeholder="Your Message" class="form-input resize-none"></textarea>
-            <button type="submit"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-primary to-secondary font-semibold text-sm hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all duration-300">
-              Send Message <i class="fa-solid fa-paper-plane text-xs"></i>
+            <input type="text" name="subject" required placeholder="Subject" class="form-input" />
+            <textarea name="message" required rows="5" placeholder="Your Message" class="form-input resize-none"></textarea>
+            <button type="submit" id="contact-submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-primary to-secondary font-semibold text-sm hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed">
+              <span id="contact-submit-label">Send Message</span> <i class="fa-solid fa-paper-plane text-xs"></i>
             </button>
-            <p id="form-status" class="text-sm text-secondary hidden">Thanks! This is a placeholder form — connect it to
-              a backend or a service like Formspree.</p>
+            <p id="form-status" class="text-sm hidden"></p>
           </form>
         </div>
       </div>
